@@ -13,11 +13,13 @@ export interface Projekt {
     alt: string;
     width: number;
     height: number;
-    /** "logo" und "fenster" stehen frei auf der Farbfläche, "vollflaechig" füllt sie aus */
-    art: 'logo' | 'fenster' | 'vollflaechig';
+    /** "fenster" steht als Karte auf der Farbfläche, "auslaufend" füllt sie, "nahtlos" hat dieselbe Hintergrundfarbe */
+    art: 'fenster' | 'auslaufend' | 'nahtlos';
   };
   /** Farbe der Fläche hinter dem Bild */
   farbe: string;
+  /** Schriftfarbe auf der Farbfläche */
+  schrift: string;
   website?: string;
   github: string;
 }
@@ -38,13 +40,14 @@ export const projekte: Projekt[] = [
       'Open Source, entwickelt mit der netzbegrünung',
     ],
     bild: {
-      src: '/img/projekte/gruenerator-logo.svg',
-      alt: 'Logo des Grünerators',
-      width: 650,
-      height: 200,
-      art: 'logo',
+      src: '/img/projekte/gruenerator.webp',
+      alt: 'Startseite des Grünerators: „KI, die die Welt nicht brennen sehen will.“',
+      width: 1600,
+      height: 1000,
+      art: 'fenster',
     },
     farbe: '#005538',
+    schrift: '#ffffff',
     website: 'https://gruenerator.eu/',
     github: 'https://github.com/netzbegruenung/Gruenerator',
   },
@@ -64,9 +67,10 @@ export const projekte: Projekt[] = [
       alt: 'Titelbild von Bundestag Wrapped 2026: ein pinker Adler unter einem Plenarsaal aus Punkten',
       width: 1200,
       height: 630,
-      art: 'vollflaechig',
+      art: 'auslaufend',
     },
     farbe: '#1a1030',
+    schrift: '#ffffff',
     website: 'https://bundestag-wrapped.de/',
     github: 'https://github.com/Movm/Bundestag_Wrapped',
   },
@@ -89,6 +93,7 @@ export const projekte: Projekt[] = [
       art: 'fenster',
     },
     farbe: '#d6146f',
+    schrift: '#ffffff',
     website: 'https://ggraphic.eu/',
     github: 'https://github.com/Movm/ggraphic',
   },
@@ -108,10 +113,11 @@ export const projekte: Projekt[] = [
       src: '/img/projekte/prechterator.webp',
       alt: 'Startseite des Prechterators: „Was bewegt dich?“ über einem Eingabefeld auf orangem Grund',
       width: 1600,
-      height: 1000,
-      art: 'vollflaechig',
+      height: 1036,
+      art: 'nahtlos',
     },
     farbe: '#f26f21',
+    schrift: '#1b110b',
     website: 'https://prechterator.de/',
     github: 'https://github.com/Movm/prechterator',
   },
