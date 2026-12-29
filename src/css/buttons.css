@@ -4,6 +4,8 @@
  * Primary (Phtalo Green) - Main action buttons
  * Secondary (Eucalyptus) - Supporting action buttons
  * Used across all pages for consistent button styling
+ *
+ * Gleiche Farben in Hell und Dunkel: Weiße Schrift braucht mindestens --primary-600 (4,5:1 nach WCAG AA).
  */
 
 /* ============================================
@@ -40,14 +42,6 @@
   transform: none;
 }
 
-[data-theme='dark'] .primaryButton {
-  background: var(--primary-500);
-}
-
-[data-theme='dark'] .primaryButton:hover {
-  background: var(--primary-400);
-}
-
 /* Primary solid button link - for <a> elements */
 .primaryButtonLink {
   font-family: 'Open Sans', ui-sans-serif, system-ui;
@@ -71,14 +65,6 @@
   background: var(--primary-700);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.08);
   transform: translateY(-1px);
-}
-
-[data-theme='dark'] .primaryButtonLink {
-  background: var(--primary-500);
-}
-
-[data-theme='dark'] .primaryButtonLink:hover {
-  background: var(--primary-400);
 }
 
 /* ============================================
@@ -119,14 +105,6 @@
   transform: none;
 }
 
-[data-theme='dark'] .primaryButtonGradient {
-  background: linear-gradient(to right, var(--primary-500), var(--primary-600));
-}
-
-[data-theme='dark'] .primaryButtonGradient:hover:not(:disabled) {
-  background: linear-gradient(to right, var(--primary-400), var(--primary-500));
-}
-
 /* Primary gradient button link - for <a> elements */
 .primaryButtonGradientLink {
   font-family: 'Open Sans', ui-sans-serif, system-ui;
@@ -150,14 +128,6 @@
   background: linear-gradient(to right, var(--primary-700), var(--primary-800));
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transform: translateY(-2px);
-}
-
-[data-theme='dark'] .primaryButtonGradientLink {
-  background: linear-gradient(to right, var(--primary-500), var(--primary-600));
-}
-
-[data-theme='dark'] .primaryButtonGradientLink:hover {
-  background: linear-gradient(to right, var(--primary-400), var(--primary-500));
 }
 
 /* ============================================

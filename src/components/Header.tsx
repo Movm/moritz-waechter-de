@@ -9,17 +9,20 @@ const navItems = [
   { to: '/webinare', label: 'Webinare' },
 ];
 
-const pillColor = 'bg-primary-100 dark:bg-primary-800';
+// Mindestens 3:1 zur Leiste, damit die aktive Seite gut erkennbar ist (WCAG 1.4.11)
+const pillColor = 'bg-primary-600 dark:bg-primary-300';
 
 // Grün markiert nur die aktive Seite, alles andere bleibt neutral.
 // Eingeklappt steht sie allein da und braucht keine Pille.
 const pillClass = ({ isActive }: { isActive: boolean }, isCollapsed = false) =>
-  `relative flex items-center rounded-full transition-[color,background-color,height] duration-200 motion-reduce:transition-none whitespace-nowrap focus-visible:-outline-offset-2 ${
-    isActive
-      ? `text-primary-700 dark:text-primary-200 ${
-          isCollapsed ? '' : pillColor
+  `relative flex items-center rounded-full transition-[color,background-color,height] duration-200 motion-reduce:transition-none whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 ${
+    isActive && !isCollapsed
+      ? `text-white dark:text-primary-950 focus-visible:outline-white dark:focus-visible:outline-primary-950 ${pillColor}`
+      : `focus-visible:outline-primary-600 dark:focus-visible:outline-primary-300 ${
+          isActive
+            ? 'text-primary-700 dark:text-primary-200'
+            : 'text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400'
         }`
-      : 'text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400'
   }`;
 
 // Die Pille füllt die Leiste bis zum Rand, ihre Höhe bestimmt also die der Leiste.
