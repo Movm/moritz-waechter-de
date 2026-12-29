@@ -112,6 +112,7 @@ export const projekte: Projekt[] = [
       art: 'vollflaechig',
     },
     farbe: '#f26f21',
+    website: 'https://prechterator.de/',
     github: 'https://github.com/Movm/prechterator',
   },
 ];
