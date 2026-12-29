@@ -8,7 +8,7 @@ import { TypingIndicator } from './TypingIndicator';
 import type { ChatTopic } from '@/types/chat';
 import styles from './chat.module.css';
 
-const PROFILE_IMAGE_URL = '/img/IMG_2601-1365x2048.jpg';
+const PROFILE_IMAGE_URL = '/img/portrait-politics.jpg';
 
 interface ChatInterfaceProps {
   initialTopic?: ChatTopic | null;

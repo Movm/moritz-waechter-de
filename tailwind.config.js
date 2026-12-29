@@ -67,6 +67,7 @@ export default {
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out',
+        'fade-in-fast': 'fadeIn 0.2s ease-out',
         'slide-up': 'slideUp 0.6s ease-out',
       },
       keyframes: {

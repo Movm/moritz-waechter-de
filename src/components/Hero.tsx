@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import { motion } from 'framer-motion';
+import { Picture, type PictureSource } from './Picture';
 import { TextMarker } from './TextMarker';
 import styles from './Hero.module.css';
 
@@ -7,14 +7,12 @@ interface HeroProps {
   title: string;
   markedWord?: string;
   subtitle?: string;
-  image?: string;
+  image?: PictureSource;
   imageAlt?: string;
 }
 
 export const Hero = ({ title, markedWord, subtitle, image, imageAlt }: HeroProps): ReactNode => {
-  const hasImage = Boolean(image);
-
-  const renderTitle = () => {
+    const renderTitle = () => {
     if (!markedWord) {
       return title;
     }
@@ -34,17 +32,17 @@ export const Hero = ({ title, markedWord, subtitle, image, imageAlt }: HeroProps
   };
 
   return (
-    <motion.section
-      className={`${styles.heroSection} ${!hasImage ? styles.textOnly : ''}`}
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+    <section
+      className={`${styles.heroSection} ${!image ? styles.textOnly : ''}`}
     >
       <div className={styles.heroContent}>
-        {hasImage && (
+        {image && (
           <div className={styles.heroImageColumn}>
-            <img
-              src={image}
+            <Picture
+              image={image}
+              // Querformat, quadratisch beschnitten: Bild ist 1,5x so breit wie der Rahmen
+              sizes="(min-width: 1024px) 525px, (min-width: 768px) 450px, 420px"
+              priority
               alt={imageAlt || ''}
               className={styles.profileImage}
             />
@@ -61,6 +59,6 @@ export const Hero = ({ title, markedWord, subtitle, image, imageAlt }: HeroProps
           )}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 };

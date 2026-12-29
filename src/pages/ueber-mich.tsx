@@ -1,32 +1,7 @@
 import type {ReactNode} from 'react';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Layout, Hero } from '@/components';
+import { Layout, Hero, RevealSection } from '@/components';
+import portraitImage from '@/assets/img/portrait-politics.jpg?w=480;800;1200&format=avif;webp&as=picture';
 import styles from './ueber-mich.module.css';
-
-// Animation variants
-const fadeInUp = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: { duration: 0.6, ease: 'easeOut' }
-};
-
-const Section = ({ children, className }: { children: ReactNode; className?: string }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  return (
-    <motion.section
-      ref={ref}
-      className={className}
-      initial="initial"
-      animate={isInView ? "animate" : "initial"}
-      variants={fadeInUp}
-    >
-      {children}
-    </motion.section>
-  );
-};
 
 export default function UeberMich(): ReactNode {
   return (
@@ -39,12 +14,12 @@ export default function UeberMich(): ReactNode {
           title="Über mich"
           markedWord="mich"
           subtitle="Ich bin Moritz. Ich studiere, mache Politik bei den Grünen und bin überzeugt: Veränderung beginnt vor Ort."
-          image="/img/portrait-politics.jpg"
+          image={portraitImage}
           imageAlt="Moritz Wächter"
         />
 
         {/* Content Section */}
-        <Section className={styles.contentSection}>
+        <RevealSection className={styles.contentSection}>
           <div className={styles.contentGrid}>
             <div className={styles.contentText}>
               <h3>Facts</h3>
@@ -101,7 +76,7 @@ export default function UeberMich(): ReactNode {
               </p>
             </div>
           </div>
-        </Section>
+        </RevealSection>
       </div>
     </Layout>
   );

@@ -1,34 +1,10 @@
 import type {ReactNode} from 'react';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
 import { HiExternalLink } from 'react-icons/hi';
 import { FaGithub } from 'react-icons/fa';
-import { Layout, Hero } from '@/components';
+import { Layout, Hero, Picture, RevealSection } from '@/components';
+import grueneratorScreenshot from '@/assets/img/screenshot_gruenerator.png?w=480;960;1891&format=avif;webp&as=picture';
+import bundestagPreview from '@/assets/img/bundestag-wrapped-preview.png?w=480;851&format=avif;webp&as=picture';
 import styles from './projekte.module.css';
-
-// Animation variants
-const fadeInUp = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: { duration: 0.6, ease: 'easeOut' }
-};
-
-const Section = ({ children, className }: { children: ReactNode; className?: string }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  return (
-    <motion.section
-      ref={ref}
-      className={className}
-      initial="initial"
-      animate={isInView ? "animate" : "initial"}
-      variants={fadeInUp}
-    >
-      {children}
-    </motion.section>
-  );
-};
 
 export default function ProjektePage(): ReactNode {
   return (
@@ -42,7 +18,7 @@ export default function ProjektePage(): ReactNode {
           subtitle="KI, Open Source und politische Kommunikation: Werkzeuge, die konkrete Arbeit leichter machen und demokratische Daten zugänglicher."
         />
 
-        <Section className={styles.contentSection}>
+        <RevealSection className={styles.contentSection}>
           <div className={styles.projectStack}>
             <article className={styles.projectArticle}>
               <div className={styles.projectIntro}>
@@ -74,8 +50,10 @@ export default function ProjektePage(): ReactNode {
                 </div>
               </div>
 
-              <img
-                src="/img/screenshot_gruenerator.png"
+              <Picture
+                image={grueneratorScreenshot}
+                sizes="(min-width: 1024px) 960px, 100vw"
+                priority
                 alt="Screenshot des Grünerators"
                 className={styles.sectionImage}
               />
@@ -145,8 +123,9 @@ export default function ProjektePage(): ReactNode {
                 </div>
               </div>
 
-              <img
-                src="/img/bundestag-wrapped-preview.png"
+              <Picture
+                image={bundestagPreview}
+                sizes="(min-width: 1024px) 960px, 100vw"
                 alt="Vorschau von Bundestag Wrapped"
                 className={styles.sectionImage}
               />
@@ -168,7 +147,7 @@ export default function ProjektePage(): ReactNode {
               </div>
             </article>
           </div>
-        </Section>
+        </RevealSection>
       </div>
     </Layout>
   );

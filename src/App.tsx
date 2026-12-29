@@ -1,20 +1,26 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 
-// Page imports
 import Home from './pages/index';
-import UeberMichPage from './pages/ueber-mich';
-import ProjektePage from './pages/projekte';
-import WebinarePage from './pages/webinare';
-import ImpressumPage from './pages/impressum';
-import PrivacyPage from './pages/privacy';
-import GrueneratorBasicsDankePage from './pages/webinare/gruenerator-basics-danke';
-import GrueneratorAdvancedDankePage from './pages/webinare/gruenerator-advanced-danke';
 
-// Lazy load MDX pages
-const KIBasicsPage = lazy(() => import('./pages/webinare/ki-basics.mdx'));
-const GrueneratorBasicsPage = lazy(() => import('./pages/webinare/gruenerator-basics.mdx'));
-const GrueneratorAdvancedPage = lazy(() => import('./pages/webinare/gruenerator-advanced.mdx'));
+// Alle Seiten außer der Startseite liegen in eigenen Chunks
+const pages = {
+  '/ueber-mich': () => import('./pages/ueber-mich'),
+  '/projekte': () => import('./pages/projekte'),
+  '/webinare': () => import('./pages/webinare'),
+  '/impressum': () => import('./pages/impressum'),
+  '/privacy': () => import('./pages/privacy'),
+  '/webinare/ki-basics': () => import('./pages/webinare/ki-basics.mdx'),
+  '/webinare/gruenerator-basics': () => import('./pages/webinare/gruenerator-basics.mdx'),
+  '/webinare/gruenerator-basics/danke': () => import('./pages/webinare/gruenerator-basics-danke'),
+  '/webinare/gruenerator-advanced': () => import('./pages/webinare/gruenerator-advanced.mdx'),
+  '/webinare/gruenerator-advanced/danke': () => import('./pages/webinare/gruenerator-advanced-danke'),
+};
+
+const lazyPages = Object.entries(pages).map(([path, load]) => ({ path, Page: lazy(load) }));
+
+// Seiten aus der Hauptnavigation, die nach dem Laden im Hintergrund geholt werden
+const preloadedPages = [pages['/ueber-mich'], pages['/projekte'], pages['/webinare']];
 
 // Loading fallback component
 const LoadingFallback = () => (
@@ -44,53 +50,31 @@ const NotFoundPage = () => {
 };
 
 function App() {
+  useEffect(() => {
+    const preload = () => {
+      // Fehler sind hier egal: Beim Klick wird erneut geladen
+      preloadedPages.forEach((load) => load().catch(() => undefined));
+    };
+
+    if (document.readyState === 'complete') {
+      preload();
+      return;
+    }
+
+    window.addEventListener('load', preload, { once: true });
+    return () => window.removeEventListener('load', preload);
+  }, []);
+
   return (
-    <Routes>
-      {/* Main pages */}
-      <Route path="/" element={<Home />} />
-      <Route path="/ueber-mich" element={<UeberMichPage />} />
-      <Route path="/projekte" element={<ProjektePage />} />
-      <Route path="/webinare" element={<WebinarePage />} />
-      <Route path="/impressum" element={<ImpressumPage />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
-
-      {/* MDX pages with Suspense for lazy loading */}
-      <Route
-        path="/webinare/ki-basics"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <KIBasicsPage />
-          </Suspense>
-        }
-      />
-      <Route
-        path="/webinare/gruenerator-basics"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <GrueneratorBasicsPage />
-          </Suspense>
-        }
-      />
-      <Route
-        path="/webinare/gruenerator-basics/danke"
-        element={<GrueneratorBasicsDankePage />}
-      />
-      <Route
-        path="/webinare/gruenerator-advanced"
-        element={
-          <Suspense fallback={<LoadingFallback />}>
-            <GrueneratorAdvancedPage />
-          </Suspense>
-        }
-      />
-      <Route
-        path="/webinare/gruenerator-advanced/danke"
-        element={<GrueneratorAdvancedDankePage />}
-      />
-
-      {/* 404 catch-all route */}
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <Suspense fallback={<LoadingFallback />}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {lazyPages.map(({ path, Page }) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
   );
 }
 

@@ -5,8 +5,7 @@ export { Hero } from './Hero';
 export { ScrollToTop } from './ScrollToTop';
 export { TextMarker } from './TextMarker';
 export { ImageComparison } from './ImageComparison/ImageComparison';
-export { ChatInterface } from './Chat/ChatInterface';
-export { TypingIndicator } from './Chat/TypingIndicator';
-export { WebinarCalendars } from './WebinarBooking/WebinarCalendars';
-export { CalEmbed } from './WebinarBooking/CalEmbed';
-export { ContactForm } from './ContactForm';
+export { Picture } from './Picture';
+export { RevealSection } from './RevealSection';
+// Chat und ContactForm sind derzeit auf keiner Seite eingebunden. Bei Bedarf
+// direkt importieren, sonst landen zod und framer-motion auf jeder Seite.
