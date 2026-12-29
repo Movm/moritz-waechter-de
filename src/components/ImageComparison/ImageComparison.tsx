@@ -1,94 +1,92 @@
 import type { ReactNode } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   ReactCompareSlider,
-  ReactCompareSliderImage
+  styleFitContainer,
+  useReactCompareSliderRef,
 } from 'react-compare-slider';
+import { Picture, type PictureSource } from '../Picture';
 import styles from './ImageComparison.module.css';
 
 interface ImageComparisonProps {
-  imageBefore: string;
-  imageAfter: string;
+  imageBefore: PictureSource;
+  imageAfter: PictureSource;
   altBefore: string;
   altAfter: string;
+  sizes: string;
 }
+
+const imageStyle = styleFitContainer();
 
 export const ImageComparison = ({
   imageBefore,
   imageAfter,
   altBefore,
-  altAfter
+  altAfter,
+  sizes,
 }: ImageComparisonProps): ReactNode => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const animationFrame = useRef<number | null>(null);
-  const [sliderPosition, setSliderPosition] = useState(50);
+  const sliderRef = useReactCompareSliderRef();
 
   useEffect(() => {
-    const updateSliderPosition = () => {
-      animationFrame.current = null;
+    const container = containerRef.current;
+    if (!container) {
+      return;
+    }
 
-      if (!containerRef.current) {
-        return;
+    let frame: number | null = null;
+    let lastPosition = 50;
+
+    // Setzt die Position direkt am Slider, ohne React neu zu rendern
+    const updatePosition = () => {
+      frame = null;
+      const rect = container.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const progress = (viewportHeight - rect.top) / (viewportHeight + rect.height);
+      const position = (1 - Math.min(Math.max(progress, 0), 1)) * 100;
+
+      if (Math.abs(lastPosition - position) >= 0.5) {
+        lastPosition = position;
+        sliderRef.current?.setPosition(position);
       }
-
-      const rect = containerRef.current.getBoundingClientRect();
-      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-
-      // Early exit if the comparison is outside of the viewport
-      if (rect.bottom <= 0 || rect.top >= viewportHeight) {
-        return;
-      }
-
-      const scrollRange = viewportHeight + rect.height;
-      const rawProgress = (viewportHeight - rect.top) / scrollRange;
-      const clampedProgress = Math.min(Math.max(rawProgress, 0), 1);
-      const targetPosition = (1 - clampedProgress) * 100;
-
-      setSliderPosition((prev) => (
-        Math.abs(prev - targetPosition) < 0.5 ? prev : targetPosition
-      ));
     };
 
     const scheduleUpdate = () => {
-      if (animationFrame.current !== null) {
-        cancelAnimationFrame(animationFrame.current);
-      }
-
-      animationFrame.current = window.requestAnimationFrame(updateSliderPosition);
+      frame ??= requestAnimationFrame(updatePosition);
     };
 
-    scheduleUpdate();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-
-    return () => {
-      if (animationFrame.current !== null) {
-        cancelAnimationFrame(animationFrame.current);
-      }
-
+    const stopListening = () => {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
     };
-  }, []);
+
+    // Nur mitlaufen, solange der Vergleich sichtbar ist
+    const observer = new IntersectionObserver(([entry]) => {
+      stopListening();
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        scheduleUpdate();
+      }
+    });
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      stopListening();
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+      }
+    };
+  }, [sliderRef]);
 
   return (
     <div className={styles.container} ref={containerRef}>
       <ReactCompareSlider
-        itemOne={
-          <ReactCompareSliderImage
-            src={imageBefore}
-            alt={altBefore}
-          />
-        }
-        itemTwo={
-          <ReactCompareSliderImage
-            src={imageAfter}
-            alt={altAfter}
-          />
-        }
-        position={sliderPosition}
+        ref={sliderRef}
+        itemOne={<Picture image={imageBefore} alt={altBefore} sizes={sizes} style={imageStyle} />}
+        itemTwo={<Picture image={imageAfter} alt={altAfter} sizes={sizes} style={imageStyle} />}
         className={styles.slider}
-        onPositionChange={(position) => setSliderPosition(position)}
       />
     </div>
   );

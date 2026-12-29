@@ -34,8 +34,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'animations': ['framer-motion'],
+          'react-vendor': ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
         },
       },
     },

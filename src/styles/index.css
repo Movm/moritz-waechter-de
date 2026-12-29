@@ -133,3 +133,15 @@
     transform: rotate(0deg);
   }
 }
+
+/* Scroll reveal (see RevealSection) */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal='hidden'] {
+    opacity: 0;
+  }
+
+  [data-reveal='visible'] {
+    opacity: 1;
+    transition: opacity 0.6s ease-out;
+  }
+}

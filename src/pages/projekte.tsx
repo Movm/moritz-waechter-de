@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useInView } from 'framer-motion';
 import { HiExternalLink } from 'react-icons/hi';
 import { FaGithub } from 'react-icons/fa';
 import { Layout, TextMarker } from '@/components';
 import { projekte, type Projekt } from '@/data/projekte';
+import { useInViewOnce } from '@/hooks/useInViewOnce';
 import styles from './projekte.module.css';
 
 const ProjektAbschnitt = ({ projekt }: { projekt: Projekt }): ReactNode => {
   const { id, name, satz, marker, text, details, hinweis, bild, farbe, website, github } = projekt;
   const satzRef = useRef<HTMLParagraphElement>(null);
-  const sichtbar = useInView(satzRef, { once: true, amount: 'all' });
+  const sichtbar = useInViewOnce(satzRef);
 
   return (
     <article

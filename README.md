@@ -2,12 +2,12 @@
 
 > Modern, responsive portfolio and professional services platform showcasing political work, projects, and educational webinars.
 
-A cutting-edge personal website built with React 19, Vite, and TypeScript, featuring integrated webinar booking, AI tool showcases, and a complete backend API for contact management. Designed specifically for the German market with GDPR compliance and German-language content.
+A cutting-edge personal website built with React 19, Vite, and TypeScript, featuring webinar information pages, AI tool showcases, and a complete backend API for contact management. Designed specifically for the German market with GDPR compliance and German-language content.
 
 ## Features
 
 - Grünerator AI tool showcase with interactive before/after comparison
-- Webinar booking system with Cal.com integration
+- Webinar pages with ready-to-use invitation texts
 - Contact form with Mailgun email integration
 - Dark/light theme with custom eucalyptus color palette
 - MDX-powered content pages
@@ -19,12 +19,11 @@ A cutting-edge personal website built with React 19, Vite, and TypeScript, featu
 - **Build Tool**: Vite 6.x (fast HMR and optimized builds)
 - **Routing**: React Router DOM v7 (SPA with clean URLs)
 - **Styling**: Tailwind CSS 3.4 with PostCSS and custom color system
-- **Animations**: Framer Motion 12.23
+- **Animations**: CSS transitions; Framer Motion 12.23 only in the currently unused chat and contact form
 - **Forms**: React Hook Form 7.66 with Zod 4.1 validation
 - **Content**: MDX support (@mdx-js/rollup, @mdx-js/react)
-- **Booking**: Cal.com embed integration
 - **Icons**: React Icons 5.5 (Hero Icons)
-- **Image Tools**: vite-imagetools for optimization, react-compare-slider for before/after
+- **Image Tools**: vite-imagetools for responsive AVIF/WebP from `src/assets/img`, react-compare-slider for before/after
 
 ### Backend
 - **Runtime**: Node.js 20+ (Alpine Linux)
@@ -131,9 +130,8 @@ moritz-waechter-de/
 │   ├── components/                # Reusable UI components
 │   │   ├── Header.tsx             # Navigation with mobile menu
 │   │   ├── Footer.tsx             # Site footer
-│   │   ├── Layout.tsx             # Page wrapper with transitions
+│   │   ├── Layout.tsx             # Page wrapper
 │   │   ├── ContactForm/           # Contact form with validation
-│   │   ├── WebinarBooking/        # Cal.com integration
 │   │   ├── ImageComparison/       # Before/after slider
 │   │   └── Chat/                  # Chat interface (currently hidden)
 │   ├── pages/                     # Route pages

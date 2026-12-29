@@ -344,11 +344,19 @@
   color: var(--primary-400);
 }
 
+.alternativeButton:active {
+  transform: scale(0.98);
+}
+
 .alternativeButton:hover {
   background: var(--bg-hover-subtle);
   border-color: var(--primary-600);
   color: var(--primary-600);
   text-decoration: none;
+}
+
+.alternativeButton:hover:not(:active) {
+  transform: scale(1.02);
 }
 
 :global(html.dark) .alternativeButton:hover {
