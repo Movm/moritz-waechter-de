@@ -1,31 +1,44 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { HiMenu, HiX } from 'react-icons/hi';
+import React, { useRef } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useScrollCollapse } from '../hooks/useScrollCollapse';
 import { useSlidingPill } from '../hooks/useSlidingPill';
 
 const navItems = [
+  { to: '/', label: 'Moritz', isBrand: true },
   { to: '/projekte', label: 'Projekte' },
   { to: '/webinare', label: 'Webinare' },
 ];
 
-const pillColor = 'bg-primary-100 dark:bg-primary-800';
+// Mobil teilen sich die Punkte die ganze Breite (höchstens 28rem, je 1rem Rand)
+const listStyle = {
+  '--item-width': `calc((min(100vw, 28rem) - 2rem) / ${navItems.length})`,
+} as React.CSSProperties;
+
+// Mindestens 3:1 zur Leiste, damit die aktive Seite gut erkennbar ist (WCAG 1.4.11)
+const pillColor = 'bg-primary-600 dark:bg-primary-300';
 
 // Grün markiert nur die aktive Seite, alles andere bleibt neutral.
 // Eingeklappt steht sie allein da und braucht keine Pille.
-const pillClass = ({ isActive }: { isActive: boolean }, isCollapsed = false) =>
-  `relative flex items-center rounded-full transition-[color,background-color,height] duration-200 motion-reduce:transition-none whitespace-nowrap focus-visible:-outline-offset-2 ${
-    isActive
-      ? `text-primary-700 dark:text-primary-200 ${
-          isCollapsed ? '' : pillColor
-        }`
-      : 'text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400'
-  }`;
-
-// Maße der Leiste: ringsum 6px (5px + 1px Rahmen) um die Pille.
-// Mobil 44px Pille + 2 x 6px = 56px, also 28px Radius. Ab md ist die Leiste voll gerundet.
-const desktopItemClass = (isCollapsed: boolean) =>
-  `px-4 xl:px-5 ${isCollapsed ? 'h-8 xl:h-9' : 'h-9 xl:h-10 2xl:h-11'}`;
+// Die Pille füllt die Leiste bis zum Rand, ihre Höhe bestimmt also die der Leiste.
+const linkClass = (isActive: boolean, isCollapsed: boolean, isBrand = false) =>
+  [
+    'relative flex items-center justify-center rounded-full px-2 md:px-5 xl:px-6 whitespace-nowrap',
+    'transition-[color,background-color,height,min-width] duration-300 ease-out motion-reduce:transition-none',
+    'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4',
+    isBrand
+      ? 'font-display font-bold text-base xl:text-lg 2xl:text-xl'
+      : 'font-semibold md:font-medium text-base md:text-sm xl:text-base 2xl:text-lg',
+    isCollapsed
+      ? 'h-11 min-w-[7.5rem] md:h-10 md:min-w-0 xl:h-11'
+      : 'h-14 min-w-[var(--item-width)] md:h-12 md:min-w-0 xl:h-[52px] 2xl:h-14',
+    isActive && !isCollapsed
+      ? `text-white dark:text-primary-950 focus-visible:outline-white dark:focus-visible:outline-primary-950 ${pillColor}`
+      : 'focus-visible:outline-primary-700 dark:focus-visible:outline-primary-200',
+    isActive && isCollapsed && 'text-primary-800 dark:text-primary-100',
+    !isActive && 'text-gray-900 dark:text-white hover:text-primary-800 dark:hover:text-primary-100',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
 interface CollapsibleProps {
   isHidden: boolean;
@@ -43,11 +56,8 @@ const Collapsible: React.FC<CollapsibleProps> = ({ isHidden, children }) => (
   </div>
 );
 
+/** Mobil schwebt die Leiste unten, ab md oben rechts. Eingeklappt wird immer nach rechts, in Daumennähe. */
 export const Header: React.FC = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const closeMenu = () => setIsMenuOpen(false);
-
   const navRef = useRef<HTMLElement>(null);
   const { isCollapsed, expand } = useScrollCollapse(navRef);
   const { pathname } = useLocation();
@@ -56,21 +66,10 @@ export const Header: React.FC = () => {
   const pillRef = useRef<HTMLSpanElement>(null);
   useSlidingPill(listRef, pillRef, pathname, isCollapsed);
 
-  const toggleMenu = () => {
-    expand();
-    setIsMenuOpen(!isMenuOpen);
-  };
-
   // Eingeklappt bleibt nur die aktive Seite stehen, ohne Treffer "Moritz"
   const visibleItem =
-    navItems.find(({ to }) => pathname === to || pathname.startsWith(`${to}/`))?.to ?? '/';
-
-  useEffect(() => {
-    if (isCollapsed) setIsMenuOpen(false);
-  }, [isCollapsed]);
-
-  // Auch bei Zurück/Vor im Browser schließen
-  useEffect(() => setIsMenuOpen(false), [pathname]);
+    navItems.find(({ to }) => to !== '/' && (pathname === to || pathname.startsWith(`${to}/`)))
+      ?.to ?? '/';
 
   // Der erste Tipp auf die eingeklappte Leiste klappt sie nur aus
   const expandOnClick = (event: React.MouseEvent) => {
@@ -81,107 +80,32 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-6 right-6 xl:top-8 xl:right-8 2xl:top-10 2xl:right-10 z-50">
+    <header className="pointer-events-none fixed inset-x-4 bottom-5 z-50 mx-auto flex max-w-[26rem] justify-end md:inset-x-auto md:bottom-auto md:mx-0 md:max-w-none md:right-6 md:top-6 xl:right-8 xl:top-8 2xl:right-10 2xl:top-10">
       <nav
         ref={navRef}
+        aria-label="Hauptnavigation"
         onPointerEnter={(event) => event.pointerType === 'mouse' && expand()}
         onFocus={(event) => event.target.matches(':focus-visible') && expand()}
-        className={`origin-top-right transition-transform duration-300 ease-out motion-reduce:transition-none md:scale-100 ${
-          isCollapsed ? 'scale-[0.8]' : ''
-        } bg-white/85 dark:bg-dark/85 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-[28px] md:rounded-full shadow-lg overflow-hidden`}
+        className="liquid-glass pointer-events-auto relative overflow-hidden rounded-full"
       >
-        {/* Header Top Section */}
-        <div
-          className={`flex items-center justify-between p-[5px] transition-[padding] duration-300 ease-out motion-reduce:transition-none ${
-            isCollapsed ? 'md:p-[3px]' : ''
-          }`}
-        >
-          {/* Desktop: Logo und Links */}
-          <div ref={listRef} className="relative hidden md:flex items-center">
-            <span
-              ref={pillRef}
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-y-0 left-0 rounded-full opacity-0 ${pillColor}`}
-            />
-            <Collapsible isHidden={isCollapsed && visibleItem !== '/'}>
+        <div ref={listRef} style={listStyle} className="relative flex items-center">
+          <span
+            ref={pillRef}
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 left-0 rounded-full opacity-0 ${pillColor}`}
+          />
+          {navItems.map(({ to, label, isBrand }) => (
+            <Collapsible key={to} isHidden={isCollapsed && visibleItem !== to}>
               <NavLink
-                to="/"
-                end
+                to={to}
+                end={to === '/'}
                 onClick={expandOnClick}
-                className={(state) =>
-                  `${desktopItemClass(isCollapsed)} font-display font-bold text-base xl:text-lg 2xl:text-xl ${pillClass(state, isCollapsed)}`
-                }
+                className={({ isActive }) => linkClass(isActive, isCollapsed, isBrand)}
               >
-                Moritz
+                {label}
               </NavLink>
             </Collapsible>
-            {navItems.map(({ to, label }) => (
-              <Collapsible key={to} isHidden={isCollapsed && visibleItem !== to}>
-                <NavLink
-                  to={to}
-                  onClick={expandOnClick}
-                  className={(state) =>
-                    `${desktopItemClass(isCollapsed)} text-sm xl:text-base 2xl:text-lg font-medium ${pillClass(state, isCollapsed)}`
-                  }
-                >
-                  {label}
-                </NavLink>
-              </Collapsible>
-            ))}
-          </div>
-
-          {/* Mobile: Show only when menu is open */}
-          {isMenuOpen && (
-            <Link
-              to="/"
-              onClick={closeMenu}
-              className="md:hidden pl-4 animate-fade-in-fast font-display font-bold text-base text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 whitespace-nowrap"
-            >
-              Moritz
-            </Link>
-          )}
-
-          {/* Mobile Hamburger/Close Button */}
-          <button
-            onClick={toggleMenu}
-            className="md:hidden flex h-11 w-11 items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-200 ease-in-out"
-            aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? (
-              <HiX className="w-6 h-6 text-primary-600 dark:text-primary-400" />
-            ) : (
-              <HiMenu className="w-6 h-6 text-primary-600 dark:text-primary-400" />
-            )}
-          </button>
-        </div>
-
-        {/* Mobile Dropdown Menu */}
-        <div
-          inert={!isMenuOpen}
-          className={`md:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
-            isMenuOpen
-              ? 'grid-rows-[1fr] opacity-100'
-              : 'w-0 grid-rows-[0fr] opacity-0'
-          }`}
-        >
-          <div className="overflow-hidden" style={{ minHeight: 0 }}>
-            <div className="px-[5px] pb-[5px]">
-              {[{ to: '/', label: 'Home' }, ...navItems].map(({ to, label }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  end={to === '/'}
-                  onClick={closeMenu}
-                  className={(state) =>
-                    `h-11 px-4 text-sm font-medium ${pillClass(state)}`
-                  }
-                >
-                  {label}
-                </NavLink>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </nav>
     </header>

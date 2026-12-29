@@ -8,7 +8,7 @@
 }
 
 .intro {
-  padding: 8rem 1.5rem 4rem;
+  padding: var(--page-top, 8rem) 1.5rem 4rem;
   text-align: center;
 }
 
@@ -25,7 +25,7 @@
 .checkIcon {
   width: 3.5rem;
   height: 3.5rem;
-  margin-bottom: 1.25rem;
+  margin: 0 auto 1.25rem;
   color: var(--color-600);
 }
 

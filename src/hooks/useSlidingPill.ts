@@ -25,8 +25,6 @@ export const useSlidingPill = (
     previousLink.current = link;
 
     if (!list || !pill || !link || !previous || link === previous || isCollapsed) return;
-    // Mobil ist die Liste ausgeblendet
-    if (list.offsetParent === null && list.getClientRects().length === 0) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     // Bei schnellen Klicks von dort weiter, wo die Pille gerade ist

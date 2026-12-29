@@ -19,7 +19,9 @@
 /* Content Container */
 .legal-page-content {
   position: relative;
-  padding-top: 8rem;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  padding-top: var(--page-top, 8rem);
   padding-bottom: 4rem;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
@@ -41,7 +43,8 @@
 /* Page Title */
 .legal-page-title {
   font-family: 'Raleway', ui-sans-serif, system-ui, sans-serif;
-  font-size: 2.25rem;
+  /* "Datenschutzerklärung" muss auch auf 320 px in eine Zeile passen */
+  font-size: min(2.25rem, 8vw);
   font-weight: 700;
   margin-bottom: 2rem;
   color: #1e2a25;

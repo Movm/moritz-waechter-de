@@ -145,3 +145,67 @@
     transition: opacity 0.6s ease-out;
   }
 }
+
+/* Glasleiste der Navigation. Die Deckkraft hält Schrift und Pille auch über
+   sehr dunklen oder hellen Inhalten lesbar (WCAG AA), also nicht weiter senken. */
+.liquid-glass {
+  --glass: rgb(255 255 255 / 0.7);
+  --glass-shine: rgb(255 255 255 / 0.95);
+  --glass-edge: rgb(255 255 255 / 0.55);
+  --glass-line: rgb(0 0 0 / 0.08);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  backdrop-filter: blur(14px) saturate(190%);
+  box-shadow:
+    0 0 0 1px var(--glass-line),
+    0 12px 32px -8px rgb(0 0 0 / 0.28),
+    0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+html.dark .liquid-glass {
+  --glass: rgb(26 26 26 / 0.72);
+  --glass-shine: rgb(255 255 255 / 0.4);
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --glass-line: rgb(255 255 255 / 0.1);
+}
+
+/* Lichtkante: oben links und unten rechts hell, wie an einer Glaskante */
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 1px 1px 1px -0.5px var(--glass-shine),
+    inset -1px -1px 1px -0.5px var(--glass-shine),
+    inset 0 0 10px 1px var(--glass-edge);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass {
+    --glass: rgb(255 255 255 / 0.95);
+  }
+
+  html.dark .liquid-glass {
+    --glass: rgb(26 26 26 / 0.95);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  html.dark .liquid-glass {
+    --glass: var(--bg-section);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Mobil liegt die Leiste unten: Oben braucht keine Seite Platz für sie (--page-top
+   ersetzt den größeren Desktop-Abstand), unten verdeckt sie keinen Tastaturfokus. */
+@media (max-width: 767px) {
+  html {
+    --page-top: 3rem;
+    scroll-padding-bottom: 6rem;
+  }
+}
