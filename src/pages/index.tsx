@@ -1,5 +1,7 @@
 import type {ReactNode} from 'react';
-import { Layout, TextMarker, ImageComparison, Picture, ProjektHinweis, RevealSection } from '@/components';
+import { Link } from 'react-router-dom';
+import { projekte } from '@/data/projekte';
+import { Layout, TextMarker, ImageComparison, Picture, RevealSection } from '@/components';
 import profileImage from '@/assets/img/IMG_2601-1365x2048.jpg?w=400;800;1200&format=avif;webp&as=picture';
 import icebergsImage from '@/assets/img/icebergs-aerial.jpg?w=480;800;1200;1600&format=avif;webp&as=picture';
 import comparisonBefore from '@/assets/img/imagine_old.jpg?w=720;1080;1392;2000&format=avif;webp&as=picture';
@@ -81,11 +83,6 @@ export default function Home(): ReactNode {
           </div>
         </RevealSection>
 
-        {/* Projekte */}
-        <RevealSection className={`${styles.imageTextSection} ${styles.secondary100WithSecondary200Line}`}>
-          <ProjektHinweis />
-        </RevealSection>
-
         {/* Section 3: Politik */}
         <RevealSection className={`${styles.imageTextSection} ${styles.whiteBackground}`}>
           <div className={styles.verticalStackSection}>
@@ -110,7 +107,30 @@ export default function Home(): ReactNode {
           <div className={styles.rightAccentBar}></div>
         </RevealSection>
 
-        {/* Section 4: Tue Gutes */}
+        {/* Section 4: Projekte */}
+        <RevealSection className={`${styles.imageTextSection} ${styles.secondary100WithSecondary200Line}`}>
+          <div className={`${styles.imageTextGrid} ${styles.imageTextReverse}`}>
+            <div className={styles.textColumn}>
+              <h2 className={styles.imageTextHeading}>
+                Nicht nur reden.{' '}
+                <span className={`${styles.emphasisText} ${styles.noBreak}`}>Auch <strong><TextMarker>bauen</TextMarker></strong>.</span>
+              </h2>
+              <p className={styles.imageTextBody}>
+                Aus Ideen mache ich Projekte: <span className={styles.boldText}>Werkzeuge für politische Arbeit, offene Daten zum Durchklicken</span> und ein bisschen Quatsch. Alles Open Source.
+              </p>
+              <Link to="/projekte" className={styles.projectsLink}>Meine Projekte ansehen</Link>
+            </div>
+            <div className={styles.imageColumn}>
+              <Link to="/projekte" className={styles.projectsTile} aria-hidden="true" tabIndex={-1}>
+                {projekte.map(({ id, bild }) => (
+                  <img key={id} src={bild.src} alt="" width={bild.width} height={bild.height} loading="lazy" />
+                ))}
+              </Link>
+            </div>
+          </div>
+        </RevealSection>
+
+        {/* Section 5: Tue Gutes */}
         <RevealSection className={`${styles.imageTextSection} ${styles.lastSection}`}>
           <div className={styles.textOnlyContent}>
             <h2 className={styles.multiLineHeading}>
