@@ -114,6 +114,7 @@ The API will run at `http://localhost:4000`.
 - `npm run build` - Production build with type checking
 - `npm run preview` - Preview production build locally
 - `npm run typecheck` - Run TypeScript type checking only
+- `npm run check:budget` - Check JS, CSS and image sizes of the production build (also runs in CI)
 
 ### Backend
 

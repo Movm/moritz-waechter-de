@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  website:
+    name: Website
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Typecheck und Build
+        run: npm run build
+      - name: Größen-Budget
+        run: npm run check:budget
+
+  api:
+    name: API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - name: Typecheck und Build
+        run: npm run build
+
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Images bauen
+        run: |
+          docker build -t website .
+          docker build -t api api
+      - name: Website-Container testen
+        run: |
+          docker run -d --name website -p 8080:80 website
+          curl -sf --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:8080/
+
+          expect() {
+            status=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$1")
+            echo "$1 -> $status (erwartet: $2)"
+            [ "$status" = "$2" ]
+          }
+          expect /projekte 200
+          expect /webinare/ki-basics 200
+          expect /img/portrait-politics.jpg 200
+          expect /assets/fehlt.js 404
+          expect /downloads/fehlt.pdf 404
+
+          curl -sI http://localhost:8080/ | grep -i 'cache-control: no-cache'
+      - name: Container-Logs
+        if: failure()
+        run: docker logs website || true
