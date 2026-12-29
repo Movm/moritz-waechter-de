@@ -19,18 +19,18 @@ const pillColor = 'bg-primary-600 dark:bg-primary-300';
 
 // Grün markiert nur die aktive Seite, alles andere bleibt neutral.
 // Eingeklappt steht sie allein da und braucht keine Pille.
-// Die Pille füllt die Leiste bis zum Rand, ihre Höhe bestimmt also die der Leiste.
+// Mobil füllt die Pille die Leiste bis zum Rand, ab md bleiben ringsum 6px frei (md:p-1.5 der Leiste).
 const linkClass = (isActive: boolean, isCollapsed: boolean, isBrand = false) =>
   [
-    'relative flex items-center justify-center rounded-full px-2 md:px-5 xl:px-6 whitespace-nowrap',
+    'relative flex items-center justify-center rounded-full px-2 md:px-4 xl:px-5 whitespace-nowrap',
     'transition-[color,background-color,height,min-width] duration-300 ease-out motion-reduce:transition-none',
     'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4',
     isBrand
       ? 'font-display font-bold text-base xl:text-lg 2xl:text-xl'
       : 'font-semibold md:font-medium text-base md:text-sm xl:text-base 2xl:text-lg',
     isCollapsed
-      ? 'h-11 min-w-[7.5rem] md:h-10 md:min-w-0 xl:h-11'
-      : 'h-14 min-w-[var(--item-width)] md:h-12 md:min-w-0 xl:h-[52px] 2xl:h-14',
+      ? 'h-11 min-w-[7.5rem] md:h-7 md:min-w-0 xl:h-8'
+      : 'h-14 min-w-[var(--item-width)] md:h-9 md:min-w-0 xl:h-10 2xl:h-11',
     isActive && !isCollapsed
       ? `text-white dark:text-primary-950 focus-visible:outline-white dark:focus-visible:outline-primary-950 ${pillColor}`
       : 'focus-visible:outline-primary-700 dark:focus-visible:outline-primary-200',
@@ -52,7 +52,8 @@ const Collapsible: React.FC<CollapsibleProps> = ({ isHidden, children }) => (
       isHidden ? 'grid-cols-[0fr] opacity-0' : 'grid-cols-[1fr] opacity-100'
     }`}
   >
-    <div className="min-w-0 overflow-hidden">{children}</div>
+    {/* 1px Spielraum, sonst schneidet das Runden auf ganze Pixel die Pille an */}
+    <div className="-mx-px min-w-0 overflow-hidden px-px">{children}</div>
   </div>
 );
 
@@ -86,7 +87,7 @@ export const Header: React.FC = () => {
         aria-label="Hauptnavigation"
         onPointerEnter={(event) => event.pointerType === 'mouse' && expand()}
         onFocus={(event) => event.target.matches(':focus-visible') && expand()}
-        className="liquid-glass pointer-events-auto relative overflow-hidden rounded-full"
+        className="liquid-glass pointer-events-auto relative overflow-hidden rounded-full md:p-1.5"
       >
         <div ref={listRef} style={listStyle} className="relative flex items-center">
           <span
