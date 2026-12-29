@@ -45,12 +45,12 @@ export const seiten: Record<string, SeitenMeta> = {
   },
   '/webinare/gruenerator-basics/danke': {
     title: 'Danke für deine Teilnahme | Moritz Wächter',
-    description: 'Die Präsentation zum Grünerator Basics Webinar herunterladen und nochmals ansehen.',
+    description: 'Die Präsentation zum Grünerator-Basics-Webinar herunterladen und nochmals ansehen.',
     noindex: true,
   },
   '/webinare/gruenerator-advanced/danke': {
     title: 'Danke für deine Teilnahme | Moritz Wächter',
-    description: 'Die Präsentation zum Grünerator Advanced Webinar herunterladen und nochmals ansehen.',
+    description: 'Die Präsentation zum Grünerator-Advanced-Webinar herunterladen und nochmals ansehen.',
     noindex: true,
   },
   '/impressum': {

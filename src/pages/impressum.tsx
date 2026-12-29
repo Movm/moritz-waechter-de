@@ -24,8 +24,8 @@ export default function ImpressumPage(): ReactNode {
 
                 <h2>Kontakt</h2>
                 <p>
-                  Telefon: +49162 9830496<br />
-                  E-Mail: info@Moritz-waechter.de
+                  Telefon: +49 162 9830496<br />
+                  E-Mail: info@moritz-waechter.de
                 </p>
 
                 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
@@ -60,7 +60,7 @@ export default function ImpressumPage(): ReactNode {
                 </p>
 
                 <p>
-                  Quelle: erecht24
+                  Quelle: eRecht24
                 </p>
               </div>
             </div>

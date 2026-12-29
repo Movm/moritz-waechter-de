@@ -50,7 +50,7 @@ export default function Home(): ReactNode {
               <Picture
                 image={icebergsImage}
                 sizes="(min-width: 1536px) 720px, (min-width: 768px) 50vw, 100vw"
-                alt="Aerial view of icebergs"
+                alt="Eisberge aus der Luft"
                 className={styles.sectionImage}
               />
             </div>
@@ -66,7 +66,7 @@ export default function Home(): ReactNode {
                 Also, <span className={styles.emphasisText}>wirklich <strong>sinnvoll</strong>.</span>
               </h2>
               <p className={styles.imageTextBody}>
-                Ich bin der <span className={styles.boldText}>Entwickler des Grünerators</span> – ein KI-Tool, das ich speziell für die Grünen entwickelt habe. Er erstellt grüne Texte, begrünt triste Innenstädte und erstellt Untertitel für Reels. Das Ergebnis: <span className={styles.boldText}>Weniger Zeitaufwand, mehr politische Wirkung.</span>
+                Ich bin der <span className={styles.boldText}>Entwickler des Grünerators</span> – eines KI-Tools, das ich speziell für die Grünen entwickelt habe. Er erstellt grüne Texte, begrünt triste Innenstädte und erstellt Untertitel für Reels. Das Ergebnis: <span className={styles.boldText}>weniger Zeitaufwand, mehr politische Wirkung.</span>
               </p>
             </div>
             <div className={styles.verticalStackImage}>
@@ -97,7 +97,7 @@ export default function Home(): ReactNode {
               <Picture
                 image={portraitImage}
                 sizes="(min-width: 1536px) 1536px, 100vw"
-                alt="Portrait of Moritz Wächter"
+                alt="Porträt von Moritz Wächter"
                 className={`${styles.sectionImage} ${styles.sectionImageOriginal}`}
               />
             </div>
