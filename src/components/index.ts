@@ -9,3 +9,4 @@ export { Picture } from './Picture';
 export { RevealSection } from './RevealSection';
 // Chat und ContactForm sind derzeit auf keiner Seite eingebunden. Bei Bedarf
 // direkt importieren, sonst landen zod und framer-motion auf jeder Seite.
+export { ProjektHinweis } from './ProjektHinweis';

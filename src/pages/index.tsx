@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import { Layout, TextMarker, ImageComparison, Picture, RevealSection } from '@/components';
+import { Layout, TextMarker, ImageComparison, Picture, ProjektHinweis, RevealSection } from '@/components';
 import profileImage from '@/assets/img/IMG_2601-1365x2048.jpg?w=400;800;1200&format=avif;webp&as=picture';
 import icebergsImage from '@/assets/img/icebergs-aerial.jpg?w=480;800;1200;1600&format=avif;webp&as=picture';
 import comparisonBefore from '@/assets/img/imagine_old.jpg?w=720;1080;1392;2000&format=avif;webp&as=picture';
@@ -79,6 +79,11 @@ export default function Home(): ReactNode {
               />
             </div>
           </div>
+        </RevealSection>
+
+        {/* Projekte */}
+        <RevealSection className={`${styles.imageTextSection} ${styles.secondary100WithSecondary200Line}`}>
+          <ProjektHinweis />
         </RevealSection>
 
         {/* Section 3: Politik */}
