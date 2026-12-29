@@ -29,7 +29,7 @@ export default function InvitationLayout({ title, description, presentation, chi
   };
 
   return (
-    <Layout title={title} description={description}>
+    <Layout>
       <div className={styles.container}>
         {/* Background Gradient */}
         <div className={styles.backgroundGradient} />

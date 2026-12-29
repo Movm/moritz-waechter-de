@@ -5,9 +5,7 @@ import styles from './ueber-mich.module.css';
 
 export default function UeberMich(): ReactNode {
   return (
-    <Layout
-      title="Über mich"
-      description="Erfahre mehr über Moritz Wächter – Student der Politikwissenschaft, Grünen-Politiker und Kommunikationsexperte aus dem Rhein-Sieg-Kreis.">
+    <Layout>
       <div className={styles.container}>
         {/* Hero Section */}
         <Hero
@@ -45,7 +43,7 @@ export default function UeberMich(): ReactNode {
                 Bachelorstudiums der Sozialpolitik an der Hochschule Bonn-Rhein-Sieg forschte ich über
                 die soziale Mobilität von Kindertagesstätten. Ganzer Lebenslauf auf{' '}
                 <a
-                  href="https://www.linkedin.com/in/moritz-waechter/"
+                  href="https://www.linkedin.com/in/moritz-w%C3%A4chter-6ab033210/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.textLink}

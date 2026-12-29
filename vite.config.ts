@@ -7,7 +7,7 @@ import { imagetools } from 'vite-imagetools';
 import path from 'path';
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     // MDX support with frontmatter
     mdx({
@@ -27,11 +27,19 @@ export default defineConfig({
       '@styles': path.resolve(__dirname, './src/styles'),
     },
   },
+  define: {
+    __BUILD_YEAR__: new Date().getFullYear(),
+  },
   publicDir: 'static',
+  // Alles in den Vorrender-Build packen, Node kann manche Pakete sonst nicht direkt laden
+  ssr: isSsrBuild ? { noExternal: true } : undefined,
   build: {
-    outDir: 'build',
-    sourcemap: true,
-    rollupOptions: {
+    outDir: isSsrBuild ? '.prerender' : 'build',
+    copyPublicDir: !isSsrBuild,
+    // Daraus liest scripts/prerender.mjs die Styles je Seite
+    manifest: !isSsrBuild,
+    sourcemap: !isSsrBuild,
+    rollupOptions: isSsrBuild ? undefined : {
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
@@ -43,4 +51,4 @@ export default defineConfig({
     port: 3000,
     open: true,
   },
-});
+}));

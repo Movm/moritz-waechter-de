@@ -2,10 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { HiDesktopComputer, HiMoon, HiSun } from 'react-icons/hi';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useHydrated } from '@/hooks/useHydrated';
 
 export const Footer: React.FC = () => {
   const { preference, cycleTheme } = useTheme();
-  const currentYear = new Date().getFullYear();
+  // Erst nach dem Abgleich das echte Jahr, sonst weicht es ab, wenn der Build aus dem Vorjahr stammt
+  const currentYear = useHydrated() ? new Date().getFullYear() : __BUILD_YEAR__;
   const themeLabel = preference === 'system' ? 'System' : preference === 'light' ? 'Hell' : 'Dunkel';
   const nextThemeLabel = preference === 'system' ? 'Hell' : preference === 'light' ? 'Dunkel' : 'System';
   const themeControlLabel = `Farbschema: ${themeLabel}. Wechseln zu ${nextThemeLabel}.`;
@@ -27,7 +29,7 @@ export const Footer: React.FC = () => {
             {/* Social Media Links */}
             <div className="flex gap-4 mt-6">
               <a
-                href="https://www.linkedin.com/in/moritz-wächter-6ab033210/"
+                href="https://www.linkedin.com/in/moritz-w%C3%A4chter-6ab033210/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"

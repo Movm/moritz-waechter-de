@@ -8,10 +8,7 @@ const supportUrl = 'https://gruenerator.eu/support';
 
 export default function GrueneratorAdvancedDankePage() {
   return (
-    <Layout
-      title="Danke für deine Teilnahme"
-      description="Die Präsentation zum Grünerator Advanced Webinar herunterladen und nochmals ansehen."
-    >
+    <Layout>
       <div className={styles.page}>
         <section className={styles.intro}>
           <div className={styles.introContent}>

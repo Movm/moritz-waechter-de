@@ -11,9 +11,7 @@ import styles from './index.module.css';
 
 export default function Home(): ReactNode {
   return (
-    <Layout
-      title="Moritz Wächter - Politik und Kommunikation"
-      description="Hi, ich bin Moritz Wächter">
+    <Layout>
       <div className={styles.container}>
         {/* Hero Section */}
         <section className={styles.heroSection}>

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useLayoutEffect, useState } from 'react';
+import { useHydrated } from '@/hooks/useHydrated';
 
 export type Theme = 'light' | 'dark';
 export type ThemePreference = 'system' | Theme;
@@ -6,11 +7,13 @@ export type ThemePreference = 'system' | Theme;
 const THEME_STORAGE_KEY = 'theme-preference';
 const LEGACY_THEME_STORAGE_KEY = 'theme';
 
+const isBrowser = typeof window !== 'undefined';
+
 const getSystemTheme = (): Theme =>
-  window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  isBrowser && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
 const getStoredPreference = (): ThemePreference => {
-  const stored = localStorage.getItem(THEME_STORAGE_KEY);
+  const stored = isBrowser ? localStorage.getItem(THEME_STORAGE_KEY) : null;
 
   if (stored === 'light' || stored === 'dark') {
     return stored;
@@ -31,6 +34,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [preference, setPreference] = useState<ThemePreference>(getStoredPreference);
   const [systemTheme, setSystemTheme] = useState<Theme>(getSystemTheme);
   const theme = preference === 'system' ? systemTheme : preference;
+  const hydrated = useHydrated();
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -73,7 +77,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, preference, cycleTheme }}>
+    <ThemeContext.Provider value={{ theme: hydrated ? theme : 'light', preference: hydrated ? preference : 'system', cycleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

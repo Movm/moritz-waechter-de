@@ -45,9 +45,7 @@ const webinars = [
 
 export default function WebinarePage(): ReactNode {
   return (
-    <Layout
-      title="Webinare"
-      description="Erweitere dein Wissen über Künstliche Intelligenz mit unseren interaktiven Online-Seminaren">
+    <Layout>
       <div className={styles.container}>
         {/* Hero Section */}
         <Hero

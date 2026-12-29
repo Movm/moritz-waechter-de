@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+/** Jahr des Builds, gesetzt in vite.config.ts */
+declare const __BUILD_YEAR__: number;
+
 declare module '*.mdx' {
   import { ComponentType } from 'react';
   const Component: ComponentType;
