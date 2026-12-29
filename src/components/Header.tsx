@@ -10,7 +10,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className="fixed top-6 right-6 xl:top-8 xl:right-8 2xl:top-10 2xl:right-10 z-50">
-      <nav className="bg-white/10 dark:bg-gray-900/20 backdrop-blur-md border border-white/20 dark:border-gray-700/30 rounded-3xl shadow-lg overflow-hidden">
+      <nav className="bg-white/85 dark:bg-gray-900/80 backdrop-blur-md border border-white/20 dark:border-gray-700/30 rounded-3xl shadow-lg overflow-hidden">
         {/* Header Top Section */}
         <div className="flex items-center justify-between gap-x-2 md:gap-x-6 xl:gap-x-8 2xl:gap-x-10 pl-1 pr-3 md:px-6 xl:px-8 2xl:px-10 py-3">
           <div className="flex items-center space-x-4 sm:space-x-6 xl:space-x-8 2xl:space-x-10">
