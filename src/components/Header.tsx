@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { useScrollCollapse } from '../hooks/useScrollCollapse';
+import { useSlidingPill } from '../hooks/useSlidingPill';
 
 const navItems = [
   { to: '/ueber-mich', label: 'Über mich' },
@@ -9,13 +10,15 @@ const navItems = [
   { to: '/webinare', label: 'Webinare' },
 ];
 
+const pillColor = 'bg-primary-100 dark:bg-primary-800';
+
 // Grün markiert nur die aktive Seite, alles andere bleibt neutral.
 // Eingeklappt steht sie allein da und braucht keine Pille.
 const pillClass = ({ isActive }: { isActive: boolean }, isCollapsed = false) =>
-  `flex items-center rounded-full transition-[color,background-color,height] duration-200 motion-reduce:transition-none whitespace-nowrap focus-visible:-outline-offset-2 ${
+  `relative flex items-center rounded-full transition-[color,background-color,height] duration-200 motion-reduce:transition-none whitespace-nowrap focus-visible:-outline-offset-2 ${
     isActive
       ? `text-primary-700 dark:text-primary-200 ${
-          isCollapsed ? '' : 'bg-primary-100 dark:bg-primary-800'
+          isCollapsed ? '' : pillColor
         }`
       : 'text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400'
   }`;
@@ -50,6 +53,10 @@ export const Header: React.FC = () => {
   const { isCollapsed, expand } = useScrollCollapse(navRef);
   const { pathname } = useLocation();
 
+  const listRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  useSlidingPill(listRef, pillRef, pathname, isCollapsed);
+
   const toggleMenu = () => {
     expand();
     setIsMenuOpen(!isMenuOpen);
@@ -62,6 +69,9 @@ export const Header: React.FC = () => {
   useEffect(() => {
     if (isCollapsed) setIsMenuOpen(false);
   }, [isCollapsed]);
+
+  // Auch bei Zurück/Vor im Browser schließen
+  useEffect(() => setIsMenuOpen(false), [pathname]);
 
   // Der erste Tipp auf die eingeklappte Leiste klappt sie nur aus
   const expandOnClick = (event: React.MouseEvent) => {
@@ -88,7 +98,12 @@ export const Header: React.FC = () => {
           }`}
         >
           {/* Desktop: Logo und Links */}
-          <div className="hidden md:flex items-center">
+          <div ref={listRef} className="relative hidden md:flex items-center">
+            <span
+              ref={pillRef}
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-y-0 left-0 rounded-full opacity-0 ${pillColor}`}
+            />
             <Collapsible isHidden={isCollapsed && visibleItem !== '/'}>
               <NavLink
                 to="/"
