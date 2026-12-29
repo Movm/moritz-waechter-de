@@ -76,13 +76,13 @@ export default function PrivacyPage(): ReactNode {
                   Ich setze innerhalb meines Onlineangebots auf Grundlage meiner berechtigten Interessen (d. h. des Interesses an der Analyse und Optimierung sowie am wirtschaftlichen Betrieb meines Onlineangebots im Sinne des Art. 6 Abs. 1 lit. f DSGVO) Inhalts- oder Serviceangebote von Drittanbietern ein, um deren Inhalte und Services, wie z. B. Videos oder Schriftarten, einzubinden (nachfolgend einheitlich als „Inhalte“ bezeichnet). Dies setzt immer voraus, dass die Drittanbieter dieser Inhalte die IP-Adresse der Nutzer wahrnehmen, da sie die Inhalte ohne die IP-Adresse nicht an deren Browser senden könnten. Die IP-Adresse ist damit für die Darstellung dieser Inhalte erforderlich. Ich bemühe mich, nur solche Inhalte zu verwenden, deren jeweilige Anbieter die IP-Adresse lediglich zur Auslieferung der Inhalte nutzen. Drittanbieter können ferner sogenannte Pixel-Tags (unsichtbare Grafiken, auch als „Web Beacons“ bezeichnet) für statistische oder Marketingzwecke verwenden. Durch die Pixel-Tags können Informationen wie der Besucherverkehr auf den Seiten dieser Website ausgewertet werden. Die pseudonymen Informationen können ferner in Cookies auf dem Gerät der Nutzer gespeichert werden und unter anderem technische Informationen zum Browser und Betriebssystem, zur verweisenden Website und zur Besuchszeit sowie weitere Angaben zur Nutzung meines Onlineangebots enthalten. Sie können außerdem mit solchen Informationen aus anderen Quellen verbunden werden.
                 </p>
 
-                <h2>KONTAKT</h2>
+                <h2>Kontakt</h2>
                 <p>
                   Datenschutz liegt mir am Herzen! Bei Fragen erreichst du mich gerne hier:
                 </p>
                 <p>
                   Moritz Wächter<br />
-                  Villestr 6-8<br />
+                  Villestr. 6–8<br />
                   53347 Alfter<br />
                   0162 9830496
                 </p>
