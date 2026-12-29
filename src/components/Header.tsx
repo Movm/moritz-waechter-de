@@ -9,11 +9,14 @@ const navItems = [
   { to: '/webinare', label: 'Webinare' },
 ];
 
-// Grün markiert nur die aktive Seite, alles andere bleibt neutral
-const pillClass = ({ isActive }: { isActive: boolean }) =>
+// Grün markiert nur die aktive Seite, alles andere bleibt neutral.
+// Eingeklappt steht sie allein da und braucht keine Pille.
+const pillClass = ({ isActive }: { isActive: boolean }, isCollapsed = false) =>
   `rounded-full transition-colors duration-200 whitespace-nowrap focus-visible:-outline-offset-2 ${
     isActive
-      ? 'bg-primary-100 text-primary-700 dark:bg-primary-800 dark:text-primary-200'
+      ? `text-primary-700 dark:text-primary-200 ${
+          isCollapsed ? '' : 'bg-primary-100 dark:bg-primary-800'
+        }`
       : 'text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400'
   }`;
 
@@ -87,7 +90,7 @@ export const Header: React.FC = () => {
                 end
                 onClick={expandOnClick}
                 className={(state) =>
-                  `block mx-0.5 xl:mx-1 px-3 py-1 xl:px-4 font-display font-bold text-base xl:text-lg 2xl:text-xl ${pillClass(state)}`
+                  `block mx-0.5 xl:mx-1 px-3 py-1 xl:px-4 font-display font-bold text-base xl:text-lg 2xl:text-xl ${pillClass(state, isCollapsed)}`
                 }
               >
                 Moritz
@@ -99,7 +102,7 @@ export const Header: React.FC = () => {
                   to={to}
                   onClick={expandOnClick}
                   className={(state) =>
-                    `block mx-0.5 xl:mx-1 px-3 py-1 xl:px-4 text-sm xl:text-base 2xl:text-lg font-medium ${pillClass(state)}`
+                    `block mx-0.5 xl:mx-1 px-3 py-1 xl:px-4 text-sm xl:text-base 2xl:text-lg font-medium ${pillClass(state, isCollapsed)}`
                   }
                 >
                   {label}
