@@ -70,10 +70,28 @@ jobs:
           expect /projekte 200
           expect /webinare/ki-basics 200
           expect /img/portrait-politics.jpg 200
+          expect /webinare 200
+          expect /sitemap.xml 200
+          expect /gibt-es-nicht 404
           expect /assets/fehlt.js 404
           expect /downloads/fehlt.pdf 404
 
           curl -sI http://localhost:8080/ | grep -i 'cache-control: no-cache'
+
+          redirect() {
+            target=$(curl -s -o /dev/null -w '%{http_code} %header{location}' -H "Host: $1" "http://localhost:8080$2")
+            echo "$1$2 -> $target (erwartet: 301 $3)"
+            [ "$target" = "301 $3" ]
+          }
+          redirect www.moritz-waechter.de /projekte https://moritz-waechter.de/projekte
+          redirect moritz-waechter.de /projekte/ /projekte
+          redirect moritz-waechter.de /projekte.html /projekte
+
+          # Meta-Tags und Inhalt müssen ohne JavaScript im HTML stehen
+          curl -s http://localhost:8080/projekte > projekte.html
+          grep -q 'rel="canonical" href="https://moritz-waechter.de/projekte"' projekte.html
+          grep -q 'property="og:title" content="Projekte' projekte.html
+          grep -q 'Bundestag Wrapped</h2>' projekte.html
       - name: Container-Logs
         if: failure()
         run: docker logs website || true

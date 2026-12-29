@@ -74,9 +74,7 @@ export default function ProjektePage(): ReactNode {
   }, [hash]);
 
   return (
-    <Layout
-      title="Projekte"
-      description="Grünerator, Bundestag Wrapped, ggraphic und Prechterator: Open-Source-Projekte von Moritz Wächter">
+    <Layout>
       <div className={styles.container}>
         <header className={styles.hero}>
           <div className={styles.heroInner}>

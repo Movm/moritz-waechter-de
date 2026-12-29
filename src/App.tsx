@@ -1,26 +1,67 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
 import Home from './pages/index';
+import { nichtGefunden, seiten, SITE_URL } from './data/seo';
 
-// Alle Seiten außer der Startseite liegen in eigenen Chunks
-const pages = {
-  '/ueber-mich': () => import('./pages/ueber-mich'),
-  '/projekte': () => import('./pages/projekte'),
-  '/webinare': () => import('./pages/webinare'),
-  '/impressum': () => import('./pages/impressum'),
-  '/privacy': () => import('./pages/privacy'),
-  '/webinare/ki-basics': () => import('./pages/webinare/ki-basics.mdx'),
-  '/webinare/gruenerator-basics': () => import('./pages/webinare/gruenerator-basics.mdx'),
-  '/webinare/gruenerator-basics/danke': () => import('./pages/webinare/gruenerator-basics-danke'),
-  '/webinare/gruenerator-advanced': () => import('./pages/webinare/gruenerator-advanced.mdx'),
-  '/webinare/gruenerator-advanced/danke': () => import('./pages/webinare/gruenerator-advanced-danke'),
+type PageModule = { default: ComponentType };
+
+// Alle Seiten außer der Startseite liegen in eigenen Chunks.
+// Neue Seiten brauchen auch einen Eintrag in data/seo.ts.
+const pages: Record<string, { source: string; load: () => Promise<PageModule> }> = {
+  '/ueber-mich': { source: 'src/pages/ueber-mich.tsx', load: () => import('./pages/ueber-mich') },
+  '/projekte': { source: 'src/pages/projekte.tsx', load: () => import('./pages/projekte') },
+  '/webinare': { source: 'src/pages/webinare.tsx', load: () => import('./pages/webinare') },
+  '/impressum': { source: 'src/pages/impressum.tsx', load: () => import('./pages/impressum') },
+  '/privacy': { source: 'src/pages/privacy.tsx', load: () => import('./pages/privacy') },
+  '/webinare/ki-basics': {
+    source: 'src/pages/webinare/ki-basics.mdx',
+    load: () => import('./pages/webinare/ki-basics.mdx'),
+  },
+  '/webinare/gruenerator-basics': {
+    source: 'src/pages/webinare/gruenerator-basics.mdx',
+    load: () => import('./pages/webinare/gruenerator-basics.mdx'),
+  },
+  '/webinare/gruenerator-basics/danke': {
+    source: 'src/pages/webinare/gruenerator-basics-danke.tsx',
+    load: () => import('./pages/webinare/gruenerator-basics-danke'),
+  },
+  '/webinare/gruenerator-advanced': {
+    source: 'src/pages/webinare/gruenerator-advanced.mdx',
+    load: () => import('./pages/webinare/gruenerator-advanced.mdx'),
+  },
+  '/webinare/gruenerator-advanced/danke': {
+    source: 'src/pages/webinare/gruenerator-advanced-danke.tsx',
+    load: () => import('./pages/webinare/gruenerator-advanced-danke'),
+  },
 };
 
-const lazyPages = Object.entries(pages).map(([path, load]) => ({ path, Page: lazy(load) }));
+/** Quelldatei je Route, damit scripts/prerender.mjs die passenden Styles findet */
+export const pageSources = Object.fromEntries(
+  Object.entries(pages).map(([path, { source }]) => [path, source]),
+);
+
+const loadedPages: Record<string, ComponentType> = {};
+const lazyPages = Object.fromEntries(
+  Object.entries(pages).map(([path, { load }]) => [path, lazy(load)]),
+);
+
+/** Lädt den Chunk einer Seite vorab, sodass sie ohne Ladeanzeige gerendert werden kann. */
+export const loadPage = async (path: string): Promise<void> => {
+  const key = path.replace(/\/+$/, '');
+  if (pages[key]) {
+    loadedPages[key] = (await pages[key].load()).default;
+  }
+};
+
+const LazyPage = ({ path }: { path: string }) => {
+  // Einmal wählen: Ein späterer Wechsel würde die Seite neu aufbauen
+  const [Page] = useState<ComponentType>(() => loadedPages[path] ?? lazyPages[path]);
+  return <Page />;
+};
 
 // Seiten aus der Hauptnavigation, die nach dem Laden im Hintergrund geholt werden
-const preloadedPages = [pages['/ueber-mich'], pages['/projekte'], pages['/webinare']];
+const preloadedPages = ['/ueber-mich', '/projekte', '/webinare'];
 
 // Loading fallback component
 const LoadingFallback = () => (
@@ -50,10 +91,21 @@ const NotFoundPage = () => {
 };
 
 function App() {
+  const { pathname } = useLocation();
+
+  // Beim Seitenwechsel im Browser mitziehen, das HTML bringt die Angaben sonst schon mit
+  useEffect(() => {
+    const path = pathname.replace(/\/+$/, '') || '/';
+    const meta = seiten[path] ?? nichtGefunden;
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${SITE_URL}${path}`);
+  }, [pathname]);
+
   useEffect(() => {
     const preload = () => {
       // Fehler sind hier egal: Beim Klick wird erneut geladen
-      preloadedPages.forEach((load) => load().catch(() => undefined));
+      preloadedPages.forEach((path) => loadPage(path).catch(() => undefined));
     };
 
     if (document.readyState === 'complete') {
@@ -69,8 +121,8 @@ function App() {
     <Suspense fallback={<LoadingFallback />}>
       <Routes>
         <Route path="/" element={<Home />} />
-        {lazyPages.map(({ path, Page }) => (
-          <Route key={path} path={path} element={<Page />} />
+        {Object.keys(pages).map((path) => (
+          <Route key={path} path={path} element={<LazyPage key={path} path={path} />} />
         ))}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

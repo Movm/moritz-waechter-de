@@ -3,9 +3,7 @@ import { Layout } from '@/components';
 
 export default function ImpressumPage(): ReactNode {
   return (
-    <Layout
-      title="Impressum"
-      description="Impressum von Moritz Wächter">
+    <Layout>
       <div className="legal-page">
         <div className="legal-page-background" />
 

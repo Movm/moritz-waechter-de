@@ -162,7 +162,7 @@ moritz-waechter-de/
 ├── tsconfig.json                  # TypeScript configuration
 ├── Dockerfile                     # Frontend container build
 ├── docker-compose.yml             # Multi-service orchestration
-└── nginx.conf                     # Nginx SPA routing config
+└── nginx.conf                     # Nginx config (clean URLs, 404, www redirect)
 ```
 
 ## Deployment
@@ -189,7 +189,7 @@ docker-compose up -d
 ```
 
 This sets up:
-- Frontend (Nginx) with SPA routing
+- Frontend (Nginx) serving prerendered pages, with real 404 responses
 - Backend API service
 - Traefik reverse proxy with Let's Encrypt SSL
 - HTTP to HTTPS redirects
@@ -238,6 +238,7 @@ See [DESIGN_GUIDELINES.md](DESIGN_GUIDELINES.md) and [STYLE_GUIDE.md](STYLE_GUID
 ## Performance Optimizations
 
 - **Code Splitting**: Separate chunks for react-vendor, animations, and MDX pages
+- **Prerendering**: `npm run build` writes static HTML per route plus `sitemap.xml` (`scripts/prerender.mjs`). New routes need an entry in `src/data/seo.ts`
 - **Lazy Loading**: MDX pages loaded on-demand with Suspense
 - **Image Optimization**: Automatic optimization via vite-imagetools
 - **Production Sourcemaps**: Enabled for debugging without exposing full source
@@ -258,7 +259,7 @@ Proprietary - All rights reserved
 
 **Moritz Wächter**
 - Website: [moritz-waechter.de](https://moritz-waechter.de)
-- LinkedIn: [Moritz Wächter](https://www.linkedin.com/in/moritz-w%C3%A4chter-5b2ab330a/)
+- LinkedIn: [Moritz Wächter](https://www.linkedin.com/in/moritz-w%C3%A4chter-6ab033210/)
 - GitHub: [@moritz-waechter](https://github.com/moritz-waechter)
 
 ---

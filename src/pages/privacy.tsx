@@ -3,9 +3,7 @@ import { Layout } from '@/components';
 
 export default function PrivacyPage(): ReactNode {
   return (
-    <Layout
-      title="Datenschutz"
-      description="Datenschutzerklärung von Moritz Wächter">
+    <Layout>
       <div className="legal-page">
         <div className="legal-page-background" />
 

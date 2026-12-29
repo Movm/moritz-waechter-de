@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { ScrollToTop } from './components/ScrollToTop';
-import App from './App';
+import App, { loadPage } from './App';
 
 // Import self-hosted fonts (GDPR compliant)
 import '@fontsource/raleway/latin-400.css';
@@ -24,7 +24,8 @@ window.addEventListener('vite:preloadError', (event) => {
   }
 });
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <ScrollToTop />
@@ -32,5 +33,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <App />
       </ThemeProvider>
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+if (root.firstElementChild) {
+  // Vorgerendertes HTML übernehmen. Erst den Seiten-Chunk laden, sonst erscheint kurz der Ladekreis.
+  loadPage(window.location.pathname)
+    .catch(() => undefined)
+    .then(() => ReactDOM.hydrateRoot(root, app));
+} else {
+  // `npm run dev` liefert eine leere Seite
+  ReactDOM.createRoot(root).render(app);
+}
