@@ -112,11 +112,10 @@ export default function Home(): ReactNode {
           <div className={`${styles.imageTextGrid} ${styles.imageTextReverse}`}>
             <div className={styles.textColumn}>
               <h2 className={styles.imageTextHeading}>
-                Nicht nur reden.{' '}
-                <span className={`${styles.emphasisText} ${styles.noBreak}`}>Auch <strong><TextMarker>bauen</TextMarker></strong>.</span>
+                Was ich <strong><TextMarker>mache</TextMarker></strong>.
               </h2>
               <p className={styles.imageTextBody}>
-                Aus Ideen mache ich Projekte: <span className={styles.boldText}>Werkzeuge für politische Arbeit, offene Daten zum Durchklicken</span> und ein bisschen Quatsch. Alles Open Source.
+                Den <span className={styles.boldText}>Grünerator</span> für grüne Politik, <span className={styles.boldText}>Bundestag Wrapped</span> über das Jahr im Parlament und den <span className={styles.boldText}>Prechterator</span>, einfach zum Spaß. Und noch mehr, alles Open Source.
               </p>
               <Link to="/projekte" className={styles.projectsLink}>Meine Projekte ansehen</Link>
             </div>
