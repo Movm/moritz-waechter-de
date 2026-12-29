@@ -3,11 +3,7 @@
 /* Container and layout */
 .container {
   min-height: 100vh;
-  background: var(--tertiary-50);
-}
-
-:global(html.dark) .container {
-  background: var(--primary-950);
+  background: var(--bg-page);
 }
 
 /* Webinars Section */

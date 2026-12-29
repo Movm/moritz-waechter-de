@@ -46,29 +46,6 @@
   }
 }
 
-/* Text-only variant - centered layout */
-.textOnly .heroContent {
-  grid-template-columns: 1fr;
-  max-width: 800px;
-  text-align: center;
-}
-
-@media (min-width: 1280px) {
-  .textOnly .heroContent {
-    max-width: 1000px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .textOnly .heroContent {
-    max-width: 1200px;
-  }
-}
-
-.textOnly .heroText {
-  text-align: center !important;
-}
-
 /* Hero Image Column */
 .heroImageColumn {
   display: flex;
@@ -124,4 +101,36 @@
 
 :global(html.dark) .heroSubtext {
   color: #e5e5e5;
+}
+
+/* Variante ohne Bild (Projekte, Webinare): linksbündig in der Sprache der Startseite */
+.textOnly {
+  background: var(--bg-page);
+  display: block;
+  min-height: 0;
+  padding: var(--page-top, 7.5rem) 1.5rem 3.5rem;
+}
+
+.textOnly .heroContent {
+  display: block;
+  margin: 0 auto;
+  max-width: 1300px;
+}
+
+.textOnly .mainHeading {
+  color: var(--text-heading);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.textOnly .heroSubtext {
+  color: var(--text-primary);
+  line-height: 1.7;
+  max-width: 32em;
+}
+
+@media (min-width: 960px) {
+  .textOnly {
+    padding: 9rem 2rem 5rem;
+  }
 }
