@@ -17,11 +17,12 @@ export const seiten: Record<string, SeitenMeta> = {
     description:
       'Kreisvorsitzender der Grünen im Rhein-Sieg-Kreis, Entwickler des Grünerators und Webinar-Trainer für KI und politische Kommunikation.',
   },
-  '/ueber-mich': {
-    title: 'Über mich | Moritz Wächter',
-    description:
-      'Erfahre mehr über Moritz Wächter – Student der Politikwissenschaft, Grünen-Politiker und Kommunikationsexperte aus dem Rhein-Sieg-Kreis.',
-  },
+  // Vorerst ausgeblendet, siehe App.tsx
+  // '/ueber-mich': {
+  //   title: 'Über mich | Moritz Wächter',
+  //   description:
+  //     'Erfahre mehr über Moritz Wächter – Student der Politikwissenschaft, Grünen-Politiker und Kommunikationsexperte aus dem Rhein-Sieg-Kreis.',
+  // },
   '/projekte': {
     title: 'Projekte: Grünerator, Bundestag Wrapped & mehr | Moritz Wächter',
     description:

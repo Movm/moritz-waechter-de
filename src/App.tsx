@@ -10,7 +10,8 @@ type PageModule = { default: ComponentType };
 // Alle Seiten außer der Startseite liegen in eigenen Chunks.
 // Neue Seiten brauchen auch einen Eintrag in data/seo.ts.
 const pages: Record<string, { source: string; load: () => Promise<PageModule> }> = {
-  '/ueber-mich': { source: 'src/pages/ueber-mich.tsx', load: () => import('./pages/ueber-mich') },
+  // Vorerst ausgeblendet. Zum Einblenden auch data/seo.ts, Header.tsx und nginx.conf anpassen.
+  // '/ueber-mich': { source: 'src/pages/ueber-mich.tsx', load: () => import('./pages/ueber-mich') },
   '/projekte': { source: 'src/pages/projekte.tsx', load: () => import('./pages/projekte') },
   '/webinare': { source: 'src/pages/webinare.tsx', load: () => import('./pages/webinare') },
   '/impressum': { source: 'src/pages/impressum.tsx', load: () => import('./pages/impressum') },
@@ -58,7 +59,7 @@ const LazyPage = ({ path }: { path: string }) => {
 };
 
 // Seiten aus der Hauptnavigation, die nach dem Laden im Hintergrund geholt werden
-const preloadedPages = ['/ueber-mich', '/projekte', '/webinare'];
+const preloadedPages = ['/projekte', '/webinare'];
 
 // Loading fallback component
 const LoadingFallback = () => (
