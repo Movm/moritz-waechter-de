@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 import Home from './pages/index';
+import { Header } from './components/Header';
 import { nichtGefunden, seiten, SITE_URL } from './data/seo';
 
 type PageModule = { default: ComponentType };
@@ -88,15 +89,15 @@ const NotFoundPage = () => {
 
 function App() {
   const { pathname } = useLocation();
+  const currentPath = pathname.replace(/\/+$/, '') || '/';
 
   // Beim Seitenwechsel im Browser mitziehen, das HTML bringt die Angaben sonst schon mit
   useEffect(() => {
-    const path = pathname.replace(/\/+$/, '') || '/';
-    const meta = seiten[path] ?? nichtGefunden;
+    const meta = seiten[currentPath] ?? nichtGefunden;
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${SITE_URL}${path}`);
-  }, [pathname]);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${SITE_URL}${currentPath}`);
+  }, [currentPath]);
 
   useEffect(() => {
     const preload = () => {
@@ -114,15 +115,19 @@ function App() {
   }, []);
 
   return (
-    <Suspense fallback={<LoadingFallback />}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        {Object.keys(pages).map((path) => (
-          <Route key={path} path={path} element={<LazyPage key={path} path={path} />} />
-        ))}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Suspense>
+    <>
+      {/* Außerhalb der Seiten, damit die Leiste beim Wechsel stehen bleibt. Die 404-Seite hat keine. */}
+      {(currentPath === '/' || pages[currentPath]) && <Header />}
+      <Suspense fallback={<LoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {Object.keys(pages).map((path) => (
+            <Route key={path} path={path} element={<LazyPage key={path} path={path} />} />
+          ))}
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </>
   );
 }
 
