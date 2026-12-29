@@ -74,7 +74,7 @@ export const Header: React.FC = () => {
         onFocus={(event) => event.target.matches(':focus-visible') && expand()}
         className={`origin-top-right transition-transform duration-300 ease-out motion-reduce:transition-none md:scale-100 ${
           isCollapsed ? 'scale-[0.8]' : ''
-        } bg-white/85 dark:bg-gray-900/80 backdrop-blur-md border border-white/20 dark:border-gray-700/30 rounded-3xl shadow-lg overflow-hidden`}
+        } bg-white/85 dark:bg-dark/85 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-3xl shadow-lg overflow-hidden`}
       >
         {/* Header Top Section */}
         <div
@@ -142,7 +142,7 @@ export const Header: React.FC = () => {
           inert={!isMenuOpen}
           className={`md:hidden grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
             isMenuOpen
-              ? 'grid-rows-[1fr] opacity-100 border-t border-white/20 dark:border-gray-700/30'
+              ? 'grid-rows-[1fr] opacity-100 border-t border-white/20 dark:border-white/10'
               : 'w-0 grid-rows-[0fr] opacity-0'
           }`}
         >
