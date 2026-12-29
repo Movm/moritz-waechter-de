@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useInView } from 'framer-motion';
 import { HiExternalLink } from 'react-icons/hi';
 import { FaGithub } from 'react-icons/fa';
 import { Layout, TextMarker } from '@/components';
@@ -9,6 +10,8 @@ import styles from './projekte.module.css';
 
 const ProjektAbschnitt = ({ projekt }: { projekt: Projekt }): ReactNode => {
   const { id, name, satz, marker, text, details, hinweis, bild, farbe, website, github } = projekt;
+  const satzRef = useRef<HTMLParagraphElement>(null);
+  const sichtbar = useInView(satzRef, { once: true, amount: 'all' });
 
   return (
     <article
@@ -18,12 +21,23 @@ const ProjektAbschnitt = ({ projekt }: { projekt: Projekt }): ReactNode => {
       aria-labelledby={`${id}-titel`}
     >
       <div className={styles.inner}>
-        <div className={styles.body}>
+        <div className={styles.intro}>
           <h2 id={`${id}-titel`}>{name}</h2>
-          <p className={styles.statement}>
+          <p ref={satzRef} className={`${styles.statement} ${sichtbar ? styles.marked : ''}`}>
             {satz.anfang}{' '}
             <strong><TextMarker color={marker}>{satz.markiert}</TextMarker></strong>.
           </p>
+        </div>
+        <div className={styles.visual}>
+          <img
+            src={bild.src}
+            alt={bild.alt}
+            width={bild.width}
+            height={bild.height}
+            loading="lazy"
+          />
+        </div>
+        <div className={styles.body}>
           <p className={styles.text}>{text}</p>
           <ul className={styles.details}>
             {details.map((detail) => (
@@ -43,15 +57,6 @@ const ProjektAbschnitt = ({ projekt }: { projekt: Projekt }): ReactNode => {
               GitHub
             </a>
           </div>
-        </div>
-        <div className={styles.visual}>
-          <img
-            src={bild.src}
-            alt={bild.alt}
-            width={bild.width}
-            height={bild.height}
-            loading="lazy"
-          />
         </div>
       </div>
     </article>

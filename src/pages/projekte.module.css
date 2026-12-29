@@ -97,7 +97,7 @@
   gap: 2.5rem;
 }
 
-.body h2 {
+.intro h2 {
   color: var(--text-heading);
   font-size: 1.5rem;
   font-style: italic;
@@ -111,8 +111,26 @@
   font-family: 'Raleway', ui-sans-serif, system-ui;
   font-size: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
   line-height: 1.25;
-  margin: 0 0 1.5rem;
+  margin: 0;
   text-wrap: balance;
+}
+
+/* Der Textmarker zieht sich auf, sobald die Überschrift im Bild ist */
+.statement strong > span::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease-out 0.15s;
+}
+
+.marked strong > span::before {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statement strong > span::before {
+    transform: none;
+    transition: none;
+  }
 }
 
 .statement strong {
@@ -184,9 +202,28 @@
   }
 
   .inner {
-    align-items: center;
-    gap: 5rem;
+    gap: 1.5rem 5rem;
     grid-template-columns: 1fr 1fr;
+  }
+
+  .intro {
+    align-self: end;
+  }
+
+  .body {
+    align-self: start;
+    grid-row: 2;
+  }
+
+  .visual {
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .project:nth-of-type(even) .intro,
+  .project:nth-of-type(even) .body {
+    grid-column: 2;
   }
 
   .visual,
@@ -195,6 +232,6 @@
   }
 
   .project:nth-of-type(even) .visual {
-    order: -1;
+    grid-column: 1;
   }
 }
