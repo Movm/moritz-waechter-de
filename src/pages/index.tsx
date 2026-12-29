@@ -43,7 +43,7 @@ export default function Home(): ReactNode {
                 <span className={styles.emphasisText}>Aber <strong><TextMarker>sinnvoll</TextMarker></strong>.</span>
               </h2>
               <p className={styles.imageTextBody}>
-                KI kann vieles – aber nicht alles sollte sie auch tun. Ich nutze künstliche Intelligenz dort, wo sie <span className={styles.boldText}>echten Mehrwert</span> schafft: bei der Erstellung von Grafiken, beim Verfassen von Texten oder bei der Automatisierung repetitiver Aufgaben.
+                KI kann vieles, aber nicht alles sollte sie auch tun. Ich nutze künstliche Intelligenz dort, wo sie <span className={styles.boldText}>echten Mehrwert</span> schafft: bei der Erstellung von Grafiken, beim Verfassen von Texten oder bei der Automatisierung repetitiver Aufgaben.
               </p>
             </div>
             <div className={styles.imageColumn}>
@@ -66,7 +66,7 @@ export default function Home(): ReactNode {
                 Also, <span className={styles.emphasisText}>wirklich <strong>sinnvoll</strong>.</span>
               </h2>
               <p className={styles.imageTextBody}>
-                Ich bin der <span className={styles.boldText}>Entwickler des Grünerators</span> – eines KI-Tools, das ich speziell für die Grünen entwickelt habe. Er erstellt grüne Texte, begrünt triste Innenstädte und erstellt Untertitel für Reels. Das Ergebnis: <span className={styles.boldText}>weniger Zeitaufwand, mehr politische Wirkung.</span>
+                Ich bin der <span className={styles.boldText}>Entwickler des Grünerators</span>, eines KI-Tools, das ich speziell für die Grünen entwickelt habe. Er erstellt grüne Texte, begrünt triste Innenstädte und erstellt Untertitel für Reels. Das Ergebnis: <span className={styles.boldText}>weniger Zeitaufwand, mehr politische Wirkung.</span>
               </p>
             </div>
             <div className={styles.verticalStackImage}>
@@ -90,7 +90,7 @@ export default function Home(): ReactNode {
                 <span className={styles.emphasisText}>alle <strong><TextMarker>mitdenkt</TextMarker></strong>.</span>
               </h2>
               <p className={styles.imageTextBody}>
-                Gute Politik vergisst niemanden. Ob <span className={styles.boldText}>Klimaschutz, soziale Gerechtigkeit oder Familienpolitik</span> – ich setze mich dafür ein, dass alle gehört werden und alle profitieren. Denn eine Gesellschaft ist nur stark, wenn es alle sind.
+                Gute Politik vergisst niemanden. Ob <span className={styles.boldText}>Klimaschutz, soziale Gerechtigkeit oder Familienpolitik</span>: Ich setze mich dafür ein, dass alle gehört werden und alle profitieren. Denn eine Gesellschaft ist nur stark, wenn es alle sind.
               </p>
             </div>
             <div className={styles.verticalStackImage}>
@@ -134,7 +134,7 @@ export default function Home(): ReactNode {
               Tue <strong>Gutes</strong>. Und sprich/schreib/poste/tweete darüber.
             </h2>
             <p className={styles.imageTextBody}>
-              Kommunikation ist Politik. Wer Veränderung will, muss darüber reden – <span className={styles.boldText}>laut, klar und für alle verständlich</span>. Deshalb schreibe ich Texte, gestalte Grafiken und teile Ideen. Denn die beste Idee bringt nichts, wenn sie keiner kennt.
+              Kommunikation ist Politik. Wer Veränderung will, muss darüber reden: <span className={styles.boldText}>laut, klar und für alle verständlich</span>. Deshalb schreibe ich Texte, gestalte Grafiken und teile Ideen. Denn die beste Idee bringt nichts, wenn sie keiner kennt.
             </p>
           </div>
         </RevealSection>
