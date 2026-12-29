@@ -1,4 +1,6 @@
 import type {ReactNode} from 'react';
+import { Link } from 'react-router-dom';
+import { projekte } from '@/data/projekte';
 import { Layout, TextMarker, ImageComparison, Picture, RevealSection } from '@/components';
 import profileImage from '@/assets/img/IMG_2601-1365x2048.jpg?w=400;800;1200&format=avif;webp&as=picture';
 import icebergsImage from '@/assets/img/icebergs-aerial.jpg?w=480;800;1200;1600&format=avif;webp&as=picture';
@@ -105,7 +107,29 @@ export default function Home(): ReactNode {
           <div className={styles.rightAccentBar}></div>
         </RevealSection>
 
-        {/* Section 4: Tue Gutes */}
+        {/* Section 4: Projekte */}
+        <RevealSection className={`${styles.imageTextSection} ${styles.secondary100WithSecondary200Line}`}>
+          <div className={`${styles.imageTextGrid} ${styles.imageTextReverse}`}>
+            <div className={styles.textColumn}>
+              <h2 className={styles.imageTextHeading}>
+                Was ich <span className={styles.noBreak}><strong><TextMarker>mache</TextMarker></strong>.</span>
+              </h2>
+              <p className={styles.imageTextBody}>
+                Den <span className={styles.boldText}>Grünerator</span> für grüne Politik, <span className={styles.boldText}>Bundestag Wrapped</span> über das Jahr im Parlament und den <span className={styles.boldText}>Prechterator</span>, einfach zum Spaß. Und noch mehr, alles Open Source.
+              </p>
+              <Link to="/projekte" className={styles.projectsLink}>Meine Projekte ansehen</Link>
+            </div>
+            <div className={styles.imageColumn}>
+              <Link to="/projekte" className={styles.projectsTile} aria-hidden="true" tabIndex={-1}>
+                {projekte.map(({ id, bild }) => (
+                  <img key={id} src={bild.src} alt="" width={bild.width} height={bild.height} loading="lazy" />
+                ))}
+              </Link>
+            </div>
+          </div>
+        </RevealSection>
+
+        {/* Section 5: Tue Gutes */}
         <RevealSection className={`${styles.imageTextSection} ${styles.lastSection}`}>
           <div className={styles.textOnlyContent}>
             <h2 className={styles.multiLineHeading}>

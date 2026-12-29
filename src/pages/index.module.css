@@ -467,8 +467,8 @@
   display: none;
   position: absolute;
   top: -4rem;
-  right: -2rem;
-  width: min(calc(10vw + 2rem), 250px);
+  right: 0;
+  width: min(10vw, calc(250px - 2rem));
   height: calc(100% + 4rem);
   background: var(--bg-accent);
   z-index: 0;
@@ -576,6 +576,75 @@
   max-height: none;
 }
 
+/* Projektkachel: alle Projektbilder als versetztes Raster auf grüner Fläche */
+.projectsTile {
+  aspect-ratio: 5 / 4;
+  background: var(--primary-700);
+  border-radius: 12px;
+  display: grid;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  overflow: hidden;
+  padding: clamp(0.75rem, 2vw, 2rem);
+  width: 100%;
+}
+
+.projectsTile img {
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  width: 100%;
+}
+
+.projectsTile img:nth-child(odd) {
+  transform: translateY(-10%);
+}
+
+.projectsTile img:nth-child(even) {
+  transform: translateY(10%);
+}
+
+.projectsTile:hover img {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectsTile img {
+    transition: none;
+  }
+}
+
+.projectsLink {
+  border: 2px solid var(--primary-600);
+  border-radius: 12px;
+  color: var(--primary-700);
+  display: inline-block;
+  font-weight: 600;
+  margin-top: 2rem;
+  padding: 0.875rem 1.5rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.projectsLink:hover {
+  background: var(--primary-600);
+  color: white;
+  text-decoration: none;
+}
+
+:global(html.dark) .projectsLink {
+  border-color: var(--primary-400);
+  color: var(--primary-400);
+}
+
+:global(html.dark) .projectsLink:hover {
+  background: var(--primary-400);
+  color: #1a1a1a;
+}
+
 /* Play button overlay */
 .playButtonOverlay {
   position: absolute;
@@ -657,6 +726,11 @@
   }
 }
 
+/* Hält den Punkt am markierten Wort */
+.noBreak {
+  white-space: nowrap;
+}
+
 .imageTextBody {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   line-height: 1.8;
@@ -691,6 +765,8 @@
 }
 
 .verticalStackText {
+  position: relative;
+  z-index: 1;
   max-width: 1100px;
   margin-left: 0;
 }
