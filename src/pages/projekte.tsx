@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { HiExternalLink } from 'react-icons/hi';
 import { FaGithub } from 'react-icons/fa';
-import { Layout, TextMarker } from '@/components';
+import { Hero, Layout, TextMarker } from '@/components';
 import { projekte, type Projekt } from '@/data/projekte';
 import { useInViewOnce } from '@/hooks/useInViewOnce';
 import styles from './projekte.module.css';
@@ -76,14 +76,11 @@ export default function ProjektePage(): ReactNode {
   return (
     <Layout>
       <div className={styles.container}>
-        <header className={styles.hero}>
-          <div className={styles.heroInner}>
-            <h1>Meine <TextMarker>Projekte</TextMarker>.</h1>
-            <p className={styles.lead}>
-              Werkzeuge für politische Arbeit, offene Daten zum Durchklicken und ein bisschen Quatsch. Alles Open Source.
-            </p>
-          </div>
-        </header>
+        <Hero
+          title="Meine Projekte."
+          markedWord="Projekte"
+          subtitle="Werkzeuge für politische Arbeit, offene Daten zum Durchklicken und ein bisschen Quatsch. Alles Open Source."
+        />
 
         {projekte.map((projekt) => (
           <ProjektAbschnitt key={projekt.id} projekt={projekt} />

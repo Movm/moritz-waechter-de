@@ -11,31 +11,9 @@
   --knopf-text: #1a1a1a;
 }
 
-.hero {
-  padding: var(--page-top, 7.5rem) 1.5rem 3.5rem;
-}
-
-.heroInner,
 .inner {
   margin: 0 auto;
   max-width: 1300px;
-}
-
-.hero h1 {
-  color: var(--text-heading);
-  font-size: clamp(2.5rem, 1.5rem + 3vw, 5rem);
-  font-style: italic;
-  font-weight: 900;
-  line-height: 1.2;
-  margin: 0 0 1.25rem;
-}
-
-.lead {
-  color: var(--text-primary);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  line-height: 1.7;
-  margin: 0;
-  max-width: 32em;
 }
 
 .links {
@@ -193,10 +171,6 @@
 }
 
 @media (min-width: 960px) {
-  .hero {
-    padding: 9rem 2rem 5rem;
-  }
-
   .project {
     padding: 6.5rem 2rem;
   }
