@@ -37,7 +37,7 @@ export default function WebinarePage(): ReactNode {
       <div className={styles.container}>
         {/* Hero Section */}
         <Hero
-          title="Webinare."
+          title="Meine Webinare."
           markedWord="Webinare"
           subtitle="Erweitere dein Wissen über Künstliche Intelligenz mit interaktiven Online-Seminaren."
         />
