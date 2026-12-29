@@ -112,7 +112,7 @@ export default function Home(): ReactNode {
           <div className={`${styles.imageTextGrid} ${styles.imageTextReverse}`}>
             <div className={styles.textColumn}>
               <h2 className={styles.imageTextHeading}>
-                Was ich <strong><TextMarker>mache</TextMarker></strong>.
+                Was ich <span className={styles.noBreak}><strong><TextMarker>mache</TextMarker></strong>.</span>
               </h2>
               <p className={styles.imageTextBody}>
                 Den <span className={styles.boldText}>Grünerator</span> für grüne Politik, <span className={styles.boldText}>Bundestag Wrapped</span> über das Jahr im Parlament und den <span className={styles.boldText}>Prechterator</span>, einfach zum Spaß. Und noch mehr, alles Open Source.

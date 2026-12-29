@@ -726,6 +726,11 @@
   }
 }
 
+/* Hält den Punkt am markierten Wort */
+.noBreak {
+  white-space: nowrap;
+}
+
 .imageTextBody {
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   line-height: 1.8;
