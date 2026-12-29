@@ -5,7 +5,6 @@ import { useScrollCollapse } from '../hooks/useScrollCollapse';
 import { useSlidingPill } from '../hooks/useSlidingPill';
 
 const navItems = [
-  { to: '/ueber-mich', label: 'Über mich' },
   { to: '/projekte', label: 'Projekte' },
   { to: '/webinare', label: 'Webinare' },
 ];

@@ -88,6 +88,11 @@ jobs:
           redirect moritz-waechter.de /projekte.html /projekte
           redirect moritz-waechter.de /webinare/ki-basics /webinare
 
+          # Ausgeblendete Seite: nur vorübergehend umgeleitet
+          hidden=$(curl -s -o /dev/null -w '%{http_code} %header{location}' http://localhost:8080/ueber-mich)
+          echo "/ueber-mich -> $hidden (erwartet: 302 /)"
+          [ "$hidden" = "302 /" ]
+
           # Meta-Tags und Inhalt müssen ohne JavaScript im HTML stehen
           curl -s http://localhost:8080/projekte > projekte.html
           grep -q 'rel="canonical" href="https://moritz-waechter.de/projekte"' projekte.html
