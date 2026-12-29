@@ -28,14 +28,9 @@ export const seiten: Record<string, SeitenMeta> = {
       'Grünerator, Bundestag Wrapped, ggraphic und Prechterator: Open-Source-Projekte von Moritz Wächter.',
   },
   '/webinare': {
-    title: 'Webinare zu KI und Grünerator | Moritz Wächter',
+    title: 'Webinare zum KI-Tool Grünerator | Moritz Wächter',
     description:
-      'Online-Webinare zu Künstlicher Intelligenz und zum Grünerator: KI Basics, Grünerator Basics und Grünerator Advanced, je 90 Minuten.',
-  },
-  '/webinare/ki-basics': {
-    title: 'KI-Basics-Webinar für Ehrenamtliche | Moritz Wächter',
-    description:
-      'Künstliche Intelligenz für die ehrenamtliche Arbeit: Inhalte des 90-minütigen Webinars und Einladungstext zum Kopieren. Keine Vorkenntnisse nötig.',
+      'Online-Webinare zum KI-Tool Grünerator: Grünerator Basics und Grünerator Advanced, je 90 Minuten.',
   },
   '/webinare/gruenerator-basics': {
     title: 'Grünerator-Webinar für Einsteiger*innen | Moritz Wächter',

@@ -68,7 +68,7 @@ jobs:
             [ "$status" = "$2" ]
           }
           expect /projekte 200
-          expect /webinare/ki-basics 200
+          expect /webinare/gruenerator-basics 200
           expect /img/portrait-politics.jpg 200
           expect /webinare 200
           expect /sitemap.xml 200
@@ -86,6 +86,7 @@ jobs:
           redirect www.moritz-waechter.de /projekte https://moritz-waechter.de/projekte
           redirect moritz-waechter.de /projekte/ /projekte
           redirect moritz-waechter.de /projekte.html /projekte
+          redirect moritz-waechter.de /webinare/ki-basics /webinare
 
           # Meta-Tags und Inhalt müssen ohne JavaScript im HTML stehen
           curl -s http://localhost:8080/projekte > projekte.html

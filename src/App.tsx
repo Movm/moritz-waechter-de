@@ -14,10 +14,6 @@ const pages: Record<string, { source: string; load: () => Promise<PageModule> }>
   '/webinare': { source: 'src/pages/webinare.tsx', load: () => import('./pages/webinare') },
   '/impressum': { source: 'src/pages/impressum.tsx', load: () => import('./pages/impressum') },
   '/privacy': { source: 'src/pages/privacy.tsx', load: () => import('./pages/privacy') },
-  '/webinare/ki-basics': {
-    source: 'src/pages/webinare/ki-basics.mdx',
-    load: () => import('./pages/webinare/ki-basics.mdx'),
-  },
   '/webinare/gruenerator-basics': {
     source: 'src/pages/webinare/gruenerator-basics.mdx',
     load: () => import('./pages/webinare/gruenerator-basics.mdx'),
