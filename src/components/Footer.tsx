@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-gradient-to-br from-dark-darker via-dark-darker to-secondary-900 text-gray-300 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28 md:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* About Section */}
           <div>
