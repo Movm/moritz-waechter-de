@@ -13,9 +13,11 @@ export interface Projekt {
     alt: string;
     width: number;
     height: number;
-    /** "logo" und "fenster" stehen frei auf der Farbfläche, "vollflaechig" füllt sie aus */
-    art: 'logo' | 'fenster' | 'vollflaechig';
   };
+  /** Überschrift wie auf der Startseite: leichter Anfang, markiertes Ende */
+  satz: { anfang: string; markiert: string };
+  /** Farbe des Textmarkers */
+  marker: string;
   /** Farbe der Fläche hinter dem Bild */
   farbe: string;
   website?: string;
@@ -29,6 +31,8 @@ export interface Projekt {
 export const projekte: Projekt[] = [
   {
     id: 'gruenerator',
+    satz: { anfang: 'Weniger Schreibarbeit, mehr', markiert: 'Politik' },
+    marker: '#8ac9b0',
     name: 'Grünerator',
     claim: 'KI-Werkzeug für grüne Politik',
     text: 'Der Grünerator nimmt Grünen in Deutschland und Österreich Schreibarbeit ab: Pressemitteilungen, Anträge, Social-Media-Beiträge, Sharepics und Untertitel für Reels. Sein Chat recherchiert in Programmen und Beschlüssen, und an Dokumenten, Tabellen und Präsentationen lässt sich gemeinsam arbeiten.',
@@ -38,11 +42,10 @@ export const projekte: Projekt[] = [
       'Open Source, entwickelt mit der netzbegrünung',
     ],
     bild: {
-      src: '/img/projekte/gruenerator-logo.svg',
-      alt: 'Logo des Grünerators',
-      width: 650,
-      height: 200,
-      art: 'logo',
+      src: '/img/projekte/gruenerator.webp',
+      alt: 'Startseite des Grünerators: „KI, die die Welt nicht brennen sehen will.“',
+      width: 1600,
+      height: 1000,
     },
     farbe: '#005538',
     website: 'https://gruenerator.eu/',
@@ -50,6 +53,8 @@ export const projekte: Projekt[] = [
   },
   {
     id: 'bundestag-wrapped',
+    satz: { anfang: 'Ein Jahr Parlament zum', markiert: 'Durchklicken' },
+    marker: '#c9a7f5',
     name: 'Bundestag Wrapped',
     claim: 'Jahresrückblick auf das Parlament',
     text: 'Wer hat am meisten geredet, welche Themen haben die Debatten bestimmt, welche Wörter sind typisch für welche Fraktion? Bundestag Wrapped macht aus den offenen Daten des Bundestags einen Rückblick zum Durchklicken, mit Quiz, Sharepics und Redensuche.',
@@ -64,14 +69,15 @@ export const projekte: Projekt[] = [
       alt: 'Titelbild von Bundestag Wrapped 2026: ein pinker Adler unter einem Plenarsaal aus Punkten',
       width: 1200,
       height: 630,
-      art: 'vollflaechig',
     },
-    farbe: '#1a1030',
+    farbe: '#ff4f9a',
     website: 'https://bundestag-wrapped.de/',
     github: 'https://github.com/Movm/Bundestag_Wrapped',
   },
   {
     id: 'ggraphic',
+    satz: { anfang: 'Der Grafikeditor für die', markiert: 'eigene App' },
+    marker: '#ff8fc0',
     name: 'ggraphic',
     claim: 'Design-Editor zum Einbauen',
     text: 'Ein Grafikeditor im Stil von Canva, den Entwickler:innen in die eigene React-App einbauen. Farben, Schriften, Logo und Vorlagen bringt die App selbst mit. Wer nicht programmieren will, betreibt ggraphic Studio als fertige Anwendung auf dem eigenen Server.',
@@ -86,7 +92,6 @@ export const projekte: Projekt[] = [
       alt: 'Der ggraphic-Editor mit einem Plakat: Setzlinge in Händen, darauf „Samstag wird gepflanzt.“',
       width: 1600,
       height: 1067,
-      art: 'fenster',
     },
     farbe: '#d6146f',
     website: 'https://ggraphic.eu/',
@@ -94,6 +99,8 @@ export const projekte: Projekt[] = [
   },
   {
     id: 'prechterator',
+    satz: { anfang: 'Du behauptest,', markiert: 'Precht antwortet' },
+    marker: '#f9a873',
     name: 'Prechterator',
     claim: 'Precht antwortet auf alles',
     text: 'Du tippst eine These, und als Erwiderung läuft ein echter O-Ton von Richard David Precht aus dem Podcast „Lanz & Precht“. Leider nie ganz passend.',
@@ -108,10 +115,9 @@ export const projekte: Projekt[] = [
       src: '/img/projekte/prechterator.webp',
       alt: 'Startseite des Prechterators: „Was bewegt dich?“ über einem Eingabefeld auf orangem Grund',
       width: 1600,
-      height: 1000,
-      art: 'vollflaechig',
+      height: 1036,
     },
-    farbe: '#f26f21',
+    farbe: '#1b110b',
     website: 'https://prechterator.de/',
     github: 'https://github.com/Movm/prechterator',
   },
