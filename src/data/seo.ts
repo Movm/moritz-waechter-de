@@ -13,7 +13,7 @@ export interface SeitenMeta {
  */
 export const seiten: Record<string, SeitenMeta> = {
   '/': {
-    title: 'Moritz Wächter: Politik und Kommunikation',
+    title: 'Moritz Wächter – Politik und Kommunikation',
     description:
       'Kreisvorsitzender der Grünen im Rhein-Sieg-Kreis, Entwickler des Grünerators und Webinar-Trainer für KI und politische Kommunikation.',
   },
@@ -21,7 +21,7 @@ export const seiten: Record<string, SeitenMeta> = {
   // '/ueber-mich': {
   //   title: 'Über mich | Moritz Wächter',
   //   description:
-  //     'Erfahre mehr über Moritz Wächter: Student der Politikwissenschaft, Grünen-Politiker und Kommunikationsexperte aus dem Rhein-Sieg-Kreis.',
+  //     'Erfahre mehr über Moritz Wächter – Student der Politikwissenschaft, Grünen-Politiker und Kommunikationsexperte aus dem Rhein-Sieg-Kreis.',
   // },
   '/projekte': {
     title: 'Projekte: Grünerator, Bundestag Wrapped & mehr | Moritz Wächter',
