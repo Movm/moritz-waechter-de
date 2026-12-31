@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { useGlassLens } from '../hooks/useGlassLens';
 import { useScrollCollapse } from '../hooks/useScrollCollapse';
 import { useSlidingPill } from '../hooks/useSlidingPill';
 
@@ -15,7 +16,7 @@ const listStyle = {
 } as React.CSSProperties;
 
 // Mindestens 3:1 zur Leiste, damit die aktive Seite gut erkennbar ist (WCAG 1.4.11)
-const pillColor = 'bg-primary-600 dark:bg-primary-300';
+const pillColor = 'bg-primary-700 dark:bg-primary-200';
 
 // Grün markiert nur die aktive Seite, alles andere bleibt neutral.
 // Eingeklappt steht sie allein da und braucht keine Pille.
@@ -34,8 +35,8 @@ const linkClass = (isActive: boolean, isCollapsed: boolean, isBrand = false) =>
     isActive && !isCollapsed
       ? `text-white dark:text-primary-950 focus-visible:outline-white dark:focus-visible:outline-primary-950 ${pillColor}`
       : 'focus-visible:outline-primary-700 dark:focus-visible:outline-primary-200',
-    isActive && isCollapsed && 'text-primary-800 dark:text-primary-100',
-    !isActive && 'text-gray-900 dark:text-white hover:text-primary-800 dark:hover:text-primary-100',
+    isActive && isCollapsed && 'text-primary-950 dark:text-primary-50',
+    !isActive && 'text-gray-900 dark:text-white hover:text-primary-950 dark:hover:text-primary-50',
   ]
     .filter(Boolean)
     .join(' ');
@@ -61,6 +62,7 @@ const Collapsible: React.FC<CollapsibleProps> = ({ isHidden, children }) => (
 export const Header: React.FC = () => {
   const navRef = useRef<HTMLElement>(null);
   const { isCollapsed, expand } = useScrollCollapse(navRef);
+  useGlassLens(navRef);
   const { pathname } = useLocation();
 
   const listRef = useRef<HTMLDivElement>(null);
